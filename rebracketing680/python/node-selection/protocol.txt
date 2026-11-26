@@ -1,0 +1,37 @@
+Objective and frozen evaluation protocol
+2026-11-25, written before generating the new benchmark labels.
+
+Start from Tang b5d6c2c2c981. The five explicit HetGao definitions g0,g1,g3,g5,g7
+are editable. For each fixed left gadget the neutral library is the reference
+neutral book and its own auxiliary book. Each side can use the reference H book,
+the reference V book or the left gadget's own auxiliary book. Deduplicate by
+certified counts within each role. Combine the three roles independently.
+One edit changes a single node definition, shared by all terminal copies.
+Internal geometry defining the left patterns is frozen. Enumerate all single edits.
+The already studied S3b/K4a/identity construction is development only.
+
+Training trees: S3a,S3c,S3e x all 6 orders of the three baseline branches x
+K3a,K4a, with the rule output fed directly to the terminal code.
+Held-out trees: S3d,S3f,S3g,S3h x all 6 orders x S2a,S2b, where the ternary
+output and a fixed Phi(G5), in that order, feed a binary rule, followed by K4b.
+All held-out top rules, terminal code and extra layer are excluded from training.
+Shared lower-level codebooks and finite word library limit external generalization.
+
+For a tied edit let b be the baseline terminal input, d its seven-vector change.
+Compare (1) random uniform order without replacement (analytic expectation),
+(2) immediate main size (all ties, same random baseline),
+(3) fractional immediate auxiliary size gain, (4) linear ridge regressor fit only
+to training trees, (5) the exact integer first-order score grad K(b,...,b) dot d
+summing over terminal positions. Ridge features d/sum(b) are column RMS scaled
+on training data; target (M'-M)/M; ridge 0.001 on mean squared loss; no intercept.
+Break other ties by SHA256 of tree key and edit key. Report exact best@1,
+strict improvement@1,@3 and mean first-improvement rank on solvable instances.
+Fixed-budget measures count full terminal cardinality evaluations after ranking.
+Features require propagation to the terminal input, and derivative scoring has
+a per-tree setup cost. Evaluation counts alone do not establish runtime savings.
+Do not tune the models or select trees using the held-out labels.
+
+Separate exploratory extension: enumerate simultaneous assignments on the original
+680-coordinate tree with tied copies. Then allow a different assignment at each
+terminal position, use exact best responses, and report only certified optimality
+when a valid upper bound closes it. These exploratory results are outside the test set.

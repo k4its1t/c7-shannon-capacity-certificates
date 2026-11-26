@@ -1,0 +1,25 @@
+七环零差错容量下界查新说明
+检索截止日期 2026-11-26，北京时间
+
+结论
+本文的 680 维整数严格超过 André Röhrig 公开的 680 维整数。Emirhan Inan 已公开更高的 700 维容量下界 3.2588405876641976…，且其 680 维嵌套阶段已达到 3.2588399955529057…。两个比较均已用整数确认。两者应同时列入比较。当前可据证书提出的贡献是三处换用侧码本后形成的具体组合、对固定目标邻域的奇偶计数公式、两个旧库的最优性定理及可运行验证。检索不能排除所有未发表工作，也不足以主张总体优先权或全局纪录。
+
+检索范围与过程
+1. 按图名、维数、构造者、数值和方法词查找原始论文、数据仓库与公开证书。使用的检索词包括 Shannon capacity seven-cycle、C7、680、zero-error、Gao、side codebook、rebracketing、optimality、3.258839229。搜索图名与方法词是必要的，新整数的十进制前缀本身检不出不同数值或不同维数的竞争结果。
+2. 核对 teorth/optimizationproblems 的 9a 主表，并用 GitHub Issues Search 含开放和已关闭的 PR 检索。仅搜标题 C9 返回 #392、#296、#293；扩大至正文与标题的 Shannon 和 7-cycle 后又返回 #398。#398 标题使用 9a，且其 700 维构造不出现在仅限 680 的查询中。检索响应保存于 issue-search.json 和 novelty-queries.json。
+3. 检查三项最近的原始构造。Tang 使用已认证的异质 Gao 图块和 35+75+60 的上层输入。Röhrig 使用 40+75+55 的上层输入，并让二位邻域标记通过乘积递推。Inan 使用 40+80+55、五维标签平坦码、十维码本的 272 次交换及更深的嵌套。Inan 的 stage_nesting.py 还在同一个 25 维目标上列出与本文 g1 完全相同的 (j,q) 数对。因此不能把每一个局部码本、重排 Gao 因子或以邻域标记计数的思想单独宣称为首创。具体的 g0、g5 与 g1 组合、四个标量递推的表达及有限最优性证明是可供审稿人比对的内容。
+4. 在上述论文、原始仓库和两份开放提交中，未定位到本文三个索引化重括号证书的相同组合、同一整数，或所定义 2^56 和 2^48 个计数元组配置的唯一最优性证明。这个判断限定于所核对的材料。这里的奇偶字符、乘积括号、多线性及凸插值都是已有数学工具。验证器还穷举了新码本库内四个终端副本取相同选择时的 291600 种配置；这项更小的穷举使用 Python。
+5. 现有证据支持以构造及验证方法为核心撰写研究论文。数值上能明确宣称的是超过 Röhrig 的相同块长证书。作为 AI4Science 实验，论文还保存了另一个选点实验的逐候选数据；48 个相关测试树的观测不构成跨信道的泛化结果。
+
+原始来源
+Polak 与 Schrijver 的五维独立集 https://doi.org/10.1016/j.ipl.2018.11.006
+Gao 的递归乘积 https://arxiv.org/abs/2607.27869
+Buys、Polak 与 Zuiddam 的七族构造与 Lean https://arxiv.org/abs/2607.29681
+Tandon 的异质乘积、码本资格与研究建议 https://arxiv.org/html/2608.30273v1
+Tang 的证书 https://github.com/gomyway/c9-shannon-c7-lower-bound-certificate/tree/b5d6c2c2c981f89f5c62f3db9d26dab045464f81
+Röhrig 的提交（2026-11-24）https://github.com/teorth/optimizationproblems/pull/392
+Röhrig 的 680 维笔记 https://github.com/AndreRoehrig/optimization-constants-certificates/blob/812a0aa62e5ca32d6c3d09efa98045dca0bc6489/notes/c9.md
+Inan 的提交（2026-11-25）https://github.com/teorth/optimizationproblems/pull/398
+Inan 的数据与证书 https://doi.org/10.5281/zenodo.24517880
+Inan 已公开的中间数据与代码 https://github.com/emirhaninan/shannon-capacity-c7/blob/a710d89afaf32cf1dd85c3b0c7cff556f1f49afb/c7/stage_nesting.py
+公开汇总页面 https://teorth.github.io/optimizationproblems/constants/9a.html

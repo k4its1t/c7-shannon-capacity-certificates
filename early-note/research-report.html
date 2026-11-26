@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>如何为七元环零误差码选择替换节点</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1f2830;font:13.2px/1.63 "PingFang SC","Noto Sans CJK SC",sans-serif}article{width:595px;min-height:842px;padding:40px 44px 42px;margin:auto;position:relative;break-after:page}h1{font:600 24px/1.25 "Songti SC",serif;margin:0 0 4px}h2{font:600 16px/1.35 "Songti SC",serif;margin:17px 0 6px}h3{font-size:12px;margin:9px 0 2px}.date,.sub{font-size:10.5px;color:#485762}p{margin:6px 0}.math{font:italic 14px/1.4 "Times New Roman",serif;text-align:center;margin:7px 0}.pg{position:absolute;bottom:17px;left:0;width:100%;text-align:center;font:10px Georgia;color:#586671}table{width:100%;border-collapse:collapse;border-top:1px solid #404e5a;border-bottom:1px solid #404e5a;font-variant-numeric:tabular-nums;margin:10px 0 6px;font-size:11.5px}td,th{padding:4px;text-align:right}td:first-child,th:first-child{text-align:left}th{border-bottom:1px solid #89949b}code{font:10.2px Menlo,monospace}a{color:#234e69}sup,sub{line-height:0}article:last-of-type{break-after:auto}@media print{@page{size:A4;margin:0}article{margin:0}}
+</style>
+<article><div class="content">
+<h1>如何为七元环零误差码选择替换节点</h1>
+<div class="date">AI4Science 研究记录 · 2026 年 11 月 25 日</div>
+<p>在递归构造的一步中，两个替换可以产生一样多的主码字，却给最终码本带来不同收益。本轮实验考察能否从给定的构造树和合法替换中，预测哪个节点最值得做一次完整验证。</p>
+<h2>实验设计</h2>
+<p>从 Tang 的公开 680 维树出发。五个显式异质乘积节点可以编辑，每次替换其中一个节点的中性、H、V 三个分支配置，选项仅来自已认证的参考码本和左因子自身的辅助码本。扣除原配置，一共有 31 种单节点编辑。相同的编辑在每个终端副本上同时生效。</p>
+<p>训练集有 36 棵树，使用三条三元组合规则、六种输入顺序和两种终端码。测试集有 48 棵树，使用另外四条三元规则和六种输入顺序，再把结果与一个五维输入通过两种二元规则之一合并，最后使用训练中未出现的终端码 K4b。每棵测试树长度为 700。原始 680 维构造单列为开发用例。候选、划分、岭回归参数和指标均在生成本轮标签前写入实验协议。</p>
+<h2>每次只验证排序第一的候选</h2>
+<table><thead><tr><th>排序方法</th><th>命中最佳 / 48</th><th>首次即有改进 / 48</th><th>首个改进的平均名次*</th></tr></thead><tbody>
+<tr><td>均匀随机，无放回</td><td>3.23%</td><td>50.27%</td><td>4.39</td></tr>
+<tr><td>局部辅助码相对增长</td><td>12 / 48</td><td>45 / 48</td><td>1.00</td></tr>
+<tr><td>岭回归</td><td>25 / 48</td><td>36 / 48</td><td>3.82</td></tr>
+<tr><td>终端计数的一阶评分</td><td><b>48 / 48</b></td><td><b>45 / 48</b></td><td><b>1.00</b></td></tr></tbody></table>
+<p class="sub">* 平均名次仅对有严格改进的 45 棵树计算。随机一行给出解析期望。其余 3 棵树的全部 31 个候选都未超过原树。表中“最佳”指 31 个编辑中码字数最大者。</p>
+<p>最佳编辑分布在三个节点。22 棵树选 <code>g3</code>，14 棵选 <code>g7</code>，12 棵选 <code>g5</code>。局部辅助码大小和一阶评分都能在所有可改进的测试树上一次找到改进；一阶评分进一步区分了收益最大的候选。只看主码字数时，所有编辑的分数都相同。</p>
+</div><div class="pg">1</div></article>
+<article><div class="content">
+<h1>终端权重与最优性证书</h1>
+<h2>每类码字对最终大小的贡献</h2>
+<p>设 <i>b</i> 是某一子树传给终端的七个类别计数，<i>δ</i> 是替换引起的计数变化。终端码大小 <i>F</i> 对每个位置的向量分别线性。固定其他位置后，可以精确算出七个权重 <i>w<sub>p</sub></i>，使第 <i>p</i> 个位置的替换收益等于 <i>w<sub>p</sub> · δ</i>。对多个位置同步替换，实验用各位置的一阶贡献之和排序。</p>
+<div class="math">score(δ) = Σ<sub>p</sub> w<sub>p</sub> · δ</div>
+<p>同步替换时还可能有高阶项。例如对乘积 <i>F(x,y)=xy</i>，从 (10,10) 变到 (20,1)，一阶评分为 +10，实际变化为 −80。48 次命中给出了这个测试集上的排序结果。岭回归只能从训练树学到一组公共权重，未获得测试终端码的解析权重。</p>
+<h2>原始 680 维树上的一个严格结论</h2>
+<p>五个可编辑节点各有 8、8、8、4、8 种分支配置，每个终端位置有 16,384 个不同候选向量。允许四个位置分别选择后，共有 2<sup>56</sup> 种有序赋值。在这一范围，四处都选 <code>(0,0,0,1,0)</code> 是唯一最大值，即四处都采用短文所述的 <code>g5</code> 替换。</p>
+<p>证明利用位置线性。对其他三个位置的向量按正的 B 分量归一化，构造包含所有实际向量的有理平行多面体。每个位置只需检查 16<sup>3</sup> 个角点组合，就能用严格不等式排除 16,382 个候选。每处留下原向量和短文向量，最后精确比较 16 种有序组合。证书从五维基础数据重算了构造参数，最终比较使用整数。</p>
+<h2>对主课题的判断</h2>
+<p>当前结果支持把解析评分和局部辅助码增长列为方法论文的基线。若目标是学习驱动的发现，下一项有区分力的实验是让模型提出候选库之外、需要新算邻域参数的码本，再以相同的几何验证时间比较找到的最好下界。本轮的 48 棵树共享底层码本且有输入排列关系，验证预算只统计最终码字数计算。实验未测量端到端加速，也未测试大语言模型作为候选生成器。</p>
+<p class="sub">复现材料见 <code>C7-node-selection.zip</code>。其中包含固定协议、逐树逐候选结果和有限最优性验证器。构造依据见 <a href="https://arxiv.org/html/2608.30273v1">Tandon 的乘积定理</a> 和 <a href="https://github.com/gomyway/c9-shannon-c7-lower-bound-certificate/tree/b5d6c2c2c981f89f5c62f3db9d26dab045464f81">Tang 的固定版本</a>。</p>
+</div><div class="pg">2</div></article>
+</html>

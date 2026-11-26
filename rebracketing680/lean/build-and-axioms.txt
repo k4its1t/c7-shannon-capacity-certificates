@@ -1,0 +1,31 @@
+Lean (version 4.8.0, aarch64-apple-darwin, commit df668f00e6c0, Release)
+✔ [1/13] Built C7.Core
+✔ [2/13] Built C7.Data
+✔ [3/13] Built C7.Rays
+✔ [4/13] Built C7.WordRules
+✔ [5/13] Built C7.Geometry
+✔ [6/13] Built C7.Form
+✔ [7/13] Built C7.Checks
+✔ [8/13] Built C7.PriorData
+✔ [9/13] Built C7.Optimal
+✔ [10/13] Built C7.Prior
+✔ [11/13] Built C7.Rebracket
+✔ [12/13] Built C7
+Build completed successfully.
+'C7.Geometry.main_separation' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'C7.bpz_separations' depends on axioms: [Lean.ofReduceBool]
+'C7.terminal_optimum' depends on axioms: [propext, Classical.choice, Quot.sound, Lean.ofReduceBool]
+'C7.strict_gain' does not depend on any axioms
+'C7.root_interval' depends on axioms: [Lean.ofReduceBool]
+'C7.s3_word_identity' depends on axioms: [propext]
+'C7.product_separation' does not depend on any axioms
+'C7.Prior.terminal_optimum' depends on axioms: [propext, Classical.choice, Quot.sound, Lean.ofReduceBool]
+'C7.Prior.prior_root' depends on axioms: [Lean.ofReduceBool]
+'C7.Rebracket.flags_assoc' does not depend on any axioms
+'C7.Rebracket.multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C7.Rebracket.verified_side_counts' depends on axioms: [Lean.ofReduceBool]
+'C7.Rebracket.witness_size' depends on axioms: [Lean.ofReduceBool]
+'C7.Rebracket.beats_roehrig' does not depend on any axioms
+'C7.Rebracket.strict_decimal' depends on axioms: [Lean.ofReduceBool]
+'C7.Rebracket.inan_larger' depends on axioms: [Lean.ofReduceBool]
+'C7.Rebracket.inan680_larger' does not depend on any axioms

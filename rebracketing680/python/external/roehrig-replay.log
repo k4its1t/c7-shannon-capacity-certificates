@@ -1,0 +1,36 @@
+certificate roehrig-c9.json sha256 bbd4224dfca15519cbc2340a195c11295aa904719c643ced277738688abe0d67
+  derived C1   = 27488
+  derived C2   = 12839823
+  derived C3   = 14045805
+  derived C4   = 841760069965664
+  derived q15  = 12872271
+  10 certified HetGao left patterns reproduce Tan's gadgets
+  new count q = |T(I_20) \ N(X^0(Gao(G15X,G5)))| = 5415710640  (j = |I| = 18184231617; |X^0| = 12014233081 checked)
+  new count q = |T(I_25) \ N(X^0(Gao(L(S<G15X,G5,P15X>),G5)))| = 2167394749159  (j = |I| = 6681986127279; |X^0| = 4144293265882 checked)
+  new count q = |T(I_30) \ N(X^0(Gao(L(N<S<G15X,G5,P15X>,G5>),G5)))| = 840660807753152  (j = |I| = 2455670661293857; |X^0| = 1447569942446629 checked)
+  new count q = |T(I_35) \ N(X^0(Gao(L(N<N<S<G15X,G5,P15X>,G5>,G5>),G5)))| = 319464344560046039  (j = |I| = 902549343717018703; |X^0| = 510930333819330838 checked)
+  new count q = |T(I_20) \ N(X^0(Gao(G15AX,G5)))| = 5415710640  (j = |I| = 18184231617; |X^0| = 12014233081 checked)
+  new count q = |T(I_25) \ N(X^0(Gao(L(S<G15AX,G5,P15A8>),G5)))| = 2167394749159  (j = |I| = 6681986127279; |X^0| = 4144293265882 checked)
+  new count q = |T(I_30) \ N(X^0(Gao(G15DX,G15AX)))| = 841149894373344  (j = |I| = 2455726444728097; |X^0| = 1447569942446629 checked)
+  new count q = |T(I_45) \ N(X^0(Gao(L(S<G15DX,G15AX,P15D>),G15AX)))| = 44457037740952884957687  (j = |I| = 121947917749163375722991; |X^0| = 65190453891361524531442 checked)
+  new count q = |T(I_20) \ N(X^0(Gao(G15AX,G5)))| = 5415710640  (j = |I| = 18184231617; |X^0| = 12014233081 checked)
+  new count q = |T(I_25) \ N(X^0(Gao(L(S<G15AX,G5,P15A5>),G5)))| = 2167394749159  (j = |I| = 6681986127279; |X^0| = 4144293265882 checked)
+  new count q = |T(I_35) \ N(X^0(Gao(L(N<S<G15AX,G5,P15A5>,G5>),sG10A)))| = 319610648140824071  (j = |I| = 902566947749827663; |X^0| = 510930333819330838 checked)
+  new count q = |T(I_45) \ N(X^0(Gao(L(N<N<S<G15AX,G5,P15A5>,G5>,sG10A>),sG10A)))| = 44431175826547604084615  (j = |I| = 121942473833101309174511; |X^0| = 65190453891361524531442 checked)
+  g0     dim  40  {'name': 'g0', 'op': 'hetgao', 'pattern': 'N<N<N<S<G15X,G5,P15X>,G5>,G5>,G5>', 'R': 'G5'}
+  g1     dim  30  {'name': 'g1', 'op': 'hetgao', 'pattern': 'N<S<G15AX,G5,P15A8>,G5>', 'R': 'G5'}
+  g2     dim  75  {'name': 'g2', 'op': 'hetgao', 'pattern': 'N<S<G15DX,G15AX,P15D>,G15AX>', 'R': 'g1'}
+  g3     dim  10  {'name': 'g3', 'op': 'gao', 'L': 'sG5', 'R': 'G5'}
+  g4     dim  10  {'name': 'g4', 'op': 'sigma', 'of': 'g3'}
+  g5     dim  55  {'name': 'g5', 'op': 'hetgao', 'pattern': 'N<N<N<S<G15AX,G5,P15A5>,G5>,sG10A>,sG10A>', 'R': 'g4'}
+  g6     dim  55  {'name': 'g6', 'op': 'sigma', 'of': 'g5'}
+  subtree S3b('Phi(g0)', 'Phi(g2)', 'Phi(g6)'), dim 170
+  subtree S3b('Phi(g0)', 'Phi(g2)', 'Phi(g6)'), dim 170
+  subtree S3b('Phi(g0)', 'Phi(g2)', 'Phi(g6)'), dim 170
+  subtree S3b('Phi(g0)', 'Phi(g2)', 'Phi(g6)'), dim 170
+  top = K4a on 4 subtrees
+  M: 349 digits, dimension d = 680
+  strictly above the d = 600 certificate 3.258835653413235... (exact: M^600 > M_600^680)
+CERTIFIED  Theta(C_7) >= M^(1/680) >= 3.258839160955833   (exact: M^500 > M_Tan^680 and M*10^(8*680) > 325883262^680)
+PREVIOUS   Theta(C_7) >= M_Tan^(1/500) = 3.258832620353266...   [Tan2026], README value 3.25883262
+OK

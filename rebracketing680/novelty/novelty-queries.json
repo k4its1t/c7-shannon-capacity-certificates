@@ -1,0 +1,61 @@
+[
+  {
+    "query": "repo:teorth/optimizationproblems is:pr \"C9\" in:title",
+    "total": 3,
+    "items": [
+      [
+        "https://github.com/teorth/optimizationproblems/pull/392",
+        "Improve C9, C47 and C49 lower bounds with verification certificates"
+      ],
+      [
+        "https://github.com/teorth/optimizationproblems/pull/296",
+        "C9: improved lower bound Theta(C_7) >= 3.258838705444608* (Shannon capacity of the 7-cycle)"
+      ],
+      [
+        "https://github.com/teorth/optimizationproblems/pull/293",
+        "C9: improved lower bound Theta(C_7) >= 3.258838705444608* (Shannon capacity of the 7-cycle)"
+      ]
+    ]
+  },
+  {
+    "query": "repo:teorth/optimizationproblems is:pr \"Shannon\" in:title,body \"7-cycle\"",
+    "total": 5,
+    "items": [
+      [
+        "https://github.com/teorth/optimizationproblems/pull/398",
+        "9a: improved lower bound \u0398(C7) >= 3.2588405876641976* (and \u0398(C13) >= 6.302930359067765*)"
+      ],
+      [
+        "https://github.com/teorth/optimizationproblems/pull/392",
+        "Improve C9, C47 and C49 lower bounds with verification certificates"
+      ],
+      [
+        "https://github.com/teorth/optimizationproblems/pull/296",
+        "C9: improved lower bound Theta(C_7) >= 3.258838705444608* (Shannon capacity of the 7-cycle)"
+      ],
+      [
+        "https://github.com/teorth/optimizationproblems/pull/293",
+        "C9: improved lower bound Theta(C_7) >= 3.258838705444608* (Shannon capacity of the 7-cycle)"
+      ],
+      [
+        "https://github.com/teorth/optimizationproblems/pull/99",
+        "fix: escape remaining inline subscripts on Shannon capacity page"
+      ]
+    ]
+  },
+  {
+    "query": "\"3.258839229186336776\"",
+    "total": 0,
+    "items": []
+  },
+  {
+    "query": "\"3.258839229\" \"Shannon\"",
+    "total": 0,
+    "items": []
+  },
+  {
+    "query": "repo:teorth/optimizationproblems is:pr \"rebracketing\"",
+    "total": 0,
+    "items": []
+  }
+]

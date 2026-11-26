@@ -1,0 +1,233 @@
+{
+  "gadgets": [
+    {
+      "name": "s0_g0",
+      "op": "hetgao",
+      "pattern": "choice_g0_0",
+      "R": "G5"
+    },
+    {
+      "name": "s0_g1",
+      "op": "hetgao",
+      "pattern": "choice_g1_0",
+      "R": "G5"
+    },
+    {
+      "name": "s0_g2",
+      "op": "sigma",
+      "of": "s0_g1"
+    },
+    {
+      "name": "s0_g3",
+      "op": "hetgao",
+      "pattern": "choice_g3_0",
+      "R": "s0_g2"
+    },
+    {
+      "name": "s0_g4",
+      "op": "sigma",
+      "of": "s0_g3"
+    },
+    {
+      "name": "s0_g5",
+      "op": "hetgao",
+      "pattern": "choice_g5_1",
+      "R": "G5"
+    },
+    {
+      "name": "s0_g6",
+      "op": "sigma",
+      "of": "s0_g5"
+    },
+    {
+      "name": "s0_g7",
+      "op": "hetgao",
+      "pattern": "choice_g7_0",
+      "R": "s0_g6"
+    },
+    {
+      "name": "s0_g8",
+      "op": "sigma",
+      "of": "s0_g7"
+    },
+    {
+      "name": "s1_g0",
+      "op": "hetgao",
+      "pattern": "choice_g0_0",
+      "R": "G5"
+    },
+    {
+      "name": "s1_g1",
+      "op": "hetgao",
+      "pattern": "choice_g1_0",
+      "R": "G5"
+    },
+    {
+      "name": "s1_g2",
+      "op": "sigma",
+      "of": "s1_g1"
+    },
+    {
+      "name": "s1_g3",
+      "op": "hetgao",
+      "pattern": "choice_g3_0",
+      "R": "s1_g2"
+    },
+    {
+      "name": "s1_g4",
+      "op": "sigma",
+      "of": "s1_g3"
+    },
+    {
+      "name": "s1_g5",
+      "op": "hetgao",
+      "pattern": "choice_g5_1",
+      "R": "G5"
+    },
+    {
+      "name": "s1_g6",
+      "op": "sigma",
+      "of": "s1_g5"
+    },
+    {
+      "name": "s1_g7",
+      "op": "hetgao",
+      "pattern": "choice_g7_0",
+      "R": "s1_g6"
+    },
+    {
+      "name": "s1_g8",
+      "op": "sigma",
+      "of": "s1_g7"
+    },
+    {
+      "name": "s2_g0",
+      "op": "hetgao",
+      "pattern": "choice_g0_0",
+      "R": "G5"
+    },
+    {
+      "name": "s2_g1",
+      "op": "hetgao",
+      "pattern": "choice_g1_0",
+      "R": "G5"
+    },
+    {
+      "name": "s2_g2",
+      "op": "sigma",
+      "of": "s2_g1"
+    },
+    {
+      "name": "s2_g3",
+      "op": "hetgao",
+      "pattern": "choice_g3_0",
+      "R": "s2_g2"
+    },
+    {
+      "name": "s2_g4",
+      "op": "sigma",
+      "of": "s2_g3"
+    },
+    {
+      "name": "s2_g5",
+      "op": "hetgao",
+      "pattern": "choice_g5_1",
+      "R": "G5"
+    },
+    {
+      "name": "s2_g6",
+      "op": "sigma",
+      "of": "s2_g5"
+    },
+    {
+      "name": "s2_g7",
+      "op": "hetgao",
+      "pattern": "choice_g7_0",
+      "R": "s2_g6"
+    },
+    {
+      "name": "s2_g8",
+      "op": "sigma",
+      "of": "s2_g7"
+    },
+    {
+      "name": "s3_g0",
+      "op": "hetgao",
+      "pattern": "choice_g0_0",
+      "R": "G5"
+    },
+    {
+      "name": "s3_g1",
+      "op": "hetgao",
+      "pattern": "choice_g1_0",
+      "R": "G5"
+    },
+    {
+      "name": "s3_g2",
+      "op": "sigma",
+      "of": "s3_g1"
+    },
+    {
+      "name": "s3_g3",
+      "op": "hetgao",
+      "pattern": "choice_g3_0",
+      "R": "s3_g2"
+    },
+    {
+      "name": "s3_g4",
+      "op": "sigma",
+      "of": "s3_g3"
+    },
+    {
+      "name": "s3_g5",
+      "op": "hetgao",
+      "pattern": "choice_g5_1",
+      "R": "G5"
+    },
+    {
+      "name": "s3_g6",
+      "op": "sigma",
+      "of": "s3_g5"
+    },
+    {
+      "name": "s3_g7",
+      "op": "hetgao",
+      "pattern": "choice_g7_0",
+      "R": "s3_g6"
+    },
+    {
+      "name": "s3_g8",
+      "op": "sigma",
+      "of": "s3_g7"
+    }
+  ],
+  "top": {
+    "rule": "S3b",
+    "terminal_code": "K4a",
+    "subtrees": [
+      [
+        "Phi(s0_g0)",
+        "Phi(s0_g4)",
+        "Phi(s0_g8)"
+      ],
+      [
+        "Phi(s1_g0)",
+        "Phi(s1_g4)",
+        "Phi(s1_g8)"
+      ],
+      [
+        "Phi(s2_g0)",
+        "Phi(s2_g4)",
+        "Phi(s2_g8)"
+      ],
+      [
+        "Phi(s3_g0)",
+        "Phi(s3_g4)",
+        "Phi(s3_g8)"
+      ]
+    ]
+  },
+  "constant": "C9 (Shannon capacity of C_7), lower bound",
+  "dimension": 680,
+  "M": "7633948823867550892407620801708817364527153465332931133832200683169686574628222870190511261047553115494770461238078131557701703703800262195789495025723389095786835171215112714970503527620230384820083120099200089228978707327930585711305002430593708990652675379414482186985871560759445743966943196460295305033868281347932091009502346201926884300706689"
+}

@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{C_7}
+\newcommand{\R}{\mathcal R}
+\newcommand{\J}{J_+}
+\title{A rectangle-packing refinement of Inan's\\700-coordinate code for the seven-cycle}
+\author{\vspace{-1.5em}}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a 700-coordinate zero-error code for the seven-cycle whose rate in the multiplicative convention exceeds $3.258840599986701525$. Inan's deposited code of the same length has rate $3.258840587664197635\ldots$. We replace selected five-coordinate factors in 2,302 product rectangles and adjust one neutral codebook in the first upper branch. Only seven additional five-coordinate sets occur. Integer bit masks certify separation, and parity counts recover the neighborhood sizes needed by the heterogeneous product. A separate implementation replays the geometry from the published data. A Lean~4 development checks all five modified rectangular codes, their counts and the strict terminal comparison.
+\end{abstract}
+
+\section{A same-length improvement}
+In the confusability graph $\C$, two symbols are confusable when their difference modulo seven belongs to $\{0,1,6\}$. Confusability of words requires confusability in every coordinate. Thus an independent set with $M$ words in the $d$th strong power gives $\Theta(\C)\ge M^{1/d}$~\cite{shannon}. Inan's 700-coordinate construction combines flat label codes and a 272-exchange refinement of a ten-coordinate side code with the heterogeneous Gao recursion and the seven-family rules of Buys, Polak and Zuiddam (BPZ)~\cite{inan,tandon,bpz}. Its exact integer is the baseline throughout this paper.
+
+\begin{theorem}\label{thm}
+There is an independent set of cardinality $M$ in $\C^{\boxtimes700}$ with
+\[
+ 3.258840599986701525 < M^{1/700} < 3.258840599986701526.
+\]
+In particular, $M$ strictly exceeds the integer in Inan's 700-coordinate certificate.
+\end{theorem}
+We keep the three upper inputs at lengths $(40,80,55)$, combine them by $S_{3b}$, and apply $K_{4a}$ to four copies. The two changes can be tested separately (Table~\ref{abl}). All four rows use the same block length. Every displayed lower endpoint is truncated.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lr@{}}\toprule
+Change relative to Inan & $700$th root, truncated to $18$ places\\\midrule
+Published configuration & 3.258840587664197635\\
+Neutral codebook in the first branch & 3.258840593678286818\\
+Rectangle-factor replacements & 3.258840593973292031\\
+Both changes & 3.258840599986701525\\\bottomrule
+\end{tabular}
+\caption{Ablation by exact terminal evaluation.}\label{abl}
+\end{table}
+
+\section{Packing modified rectangles}
+The five-coordinate base gadget has seven independent families. In label order $B,N,A,D,O,H,V$ their sizes are $(359,322,19,26,8,8,8)$. Write $F_a$ for the family of label $a$. For width $k$, start from Inan's set of length-$k$ label words $W_k$. A word $u$ originally gives a rectangle $\prod_i F_{u_i}$. We select an independent set $S_{u,i}\subseteq(\mathbb Z/7)^5$ separately for each edited occurrence and use $S_{u,i}=F_{u_i}$ elsewhere. Inan's coordinatewise graph automorphism
+\[
+ T(x_0,x_1,x_2,x_3,x_4)=(x_0,2-x_2,x_4,x_1,2-x_3)\pmod7
+\]
+is applied to all factors. A side code is the union of the resulting rectangles.
+
+\begin{lemma}\label{pack}
+Suppose each $S_{u,i}$ is independent. If, for every $u\ne v$, some $i$ satisfies $N[S_{u,i}]\cap S_{v,i}=\varnothing$, the transformed rectangles are mutually separated and their union is independent. Its size is $\sum_u\prod_i|S_{u,i}|$.
+\end{lemma}
+\begin{proof}
+Inside a rectangle two distinct words differ in an independent factor. Across rectangles the indicated coordinate separates all pairs of words. The rectangles are disjoint, their cardinalities multiply, and $T$ preserves the closed confusability relation.
+\end{proof}
+
+For discovery, temporarily fix a word $u$ and column $i$. For each other word $v$ that has no separating column outside $i$, exclude the closed neighborhood of its factor in column $i$. A legal replacement lies in the remaining five-coordinate graph. On small vertex sets we solve weighted independent-set subproblems by branching and by splitting connected components. On larger sets we generate exchanges and check compatibility while packing them. We rank candidates using the changes in terminal size for unit increments of the side-book parameters $(j,q)$. The final construction checks all edited rectangles together: for a fixed $u$, intersect, over columns $i$, the bit masks of rows $v$ with $N[S_{u,i}]\cap S_{v,i}\ne\varnothing$. The intersection must contain exactly row $u$.
+
+For instance, the width-four word $NHNN$ uses a new first factor. In the little-endian base-seven encoding it replaces $4092,15643$ in $F_N$ by $6494,15685$. Each of these two integers denotes an entire five-coordinate word. The other occurrences of $N$ in this rectangle keep their published sets. Across the five books the witness makes 3,408 factor replacements on 2,302 rectangles. The sparse data specify every change.
+
+\section{Counting the neighborhood and the terminal code}
+For a side book $J$, the heterogeneous rule uses $j=|J|$ and $q=|J\setminus N[X_L^0]|$, where $X_L^0$ is the neutral class of the target left gadget. Every target for the five books here is an ordinary Gao product over five-coordinate blocks, possibly with orientation swaps. In such a product the neutral class is the union of products of base neutral or one-sided classes with an even number of one-sided choices. This follows inductively from Gao's binary product, in which equal class bits give the neutral class. An orientation swap preserves the union of the one-sided classes~\cite{gao,tandon,inan}.
+
+For a transformed source factor let $(a_i,b_i,c_i,d_i)$ count words near neither target class, near only the neutral class, near only the one-sided class, or near both. The contribution of a source rectangle to $q$ is
+\[
+ \prod_i(a_i+b_i+c_i+d_i)-\prod_i(b_i+c_i+d_i)
+ +\frac{\prod_i(b_i+c_i)-\prod_i(b_i-c_i)}{2}.
+\]
+Indeed any empty hit set precludes a neutral hit. For nonempty hit sets a double hit allows either parity. Among the remaining choices the odd selections are exactly those recovered by the half-difference. A second computation propagates the four possible parity hit sets directly. Both are evaluated with integers.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$k$ & Edited rectangles & Edited factors & $\Delta j$ & $\Delta q$ \\\midrule
+4 & 9 & 10 & 0 & 707792\\
+5 & 31 & 38 & 0 & 198823552\\
+6 & 78 & 98 & 0 & 77933431384\\
+7 & 210 & 295 & 7842848832 & 22135590978160\\
+9 & 1974 & 2967 & 5874448880649216 & 2640955340799383936\\ \bottomrule
+\end{tabular}
+\caption{Exact changes to Inan's five side books. Each is used for both one-sided roles in the same patterns as in the baseline.}\label{counts}
+\end{table}
+
+\paragraph{The neutral substitution.}
+For the first 40-coordinate input only, modify the neutral codebook of the innermost \texttt{P15A8} pattern. Its ordinary left gadget is $G_{15}^{A,X}=\mathrm{Gao}(G_{10}^A,G_5)$. Its neutral book comes from the auxiliary set of a heterogeneous sibling with the same input pair. Inan uses the ten-coordinate books $(X_{10},\J,X_{10})$ in the neutral, horizontal and vertical roles of that sibling. We keep the neutral book of $G_{10}^A$ with its own orientation and take $\J$ in both side roles. Here $\J$ is Inan's certified book of size 134753 with outside count 27512. The heterogeneous product preserves the main set, private pairs and transversals of the ordinary product on the same ordered inputs. Its sibling auxiliary set is consequently valid as a neutral book~\cite[Theorem 1]{tandon}. Direct classification of the resulting neutral book against these transversals gives $(35276338,5977571,8179834)$ words in the three admissible classes and zero in their forbidden intersection. The sibling's total is 49433743.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Lemma~\ref{pack} and the checked masks prove independence of each new side book. The parity count gives Table~\ref{counts}. Use the new side counts at every named target of the corresponding width, and use the new neutral book only in the specified first branch. The remaining data are Inan's published inputs. Apply Tandon's heterogeneous product and the BPZ upper rules to obtain an independent set of the claimed length. For each BPZ rule, cardinalities are sums over label words of products of the corresponding input-family sizes. The supplemental checker gives the resulting integer $M$ in full. With $z=3258840599986701525$, integer powers satisfy $z^{700}<10^{12600}M<(z+1)^{700}$. Direct comparison also gives $M>M_{\mathrm{Inan}}$. This proves the claims.
+\end{proof}
+
+\section{Verification and scope}
+\texttt{verify.py} rebuilds the five-coordinate factors, the closed confusability masks and the side counts. \texttt{replay\_geometry.py} first replays Inan's independent checker at revision \texttt{a710d89afaf3}. It then classifies the modified neutral book from the graph, checks all pairs of rectangles by blocked matrix operations, computes the modified counts by four-state recursion and evaluates them through that checker's terminal implementation. Inan's public run supplies the inherited exchange and base-pattern data. The Lean~4.8.0 supplement checks the base geometry, every modified rectangle code, its $(j,q)$ pair, and the terminal cardinality. Large finite checks use \texttt{native\_decide}; the comparison between the two deposited integers uses kernel reduction. The interpretation as a capacity lower bound uses the product theorems cited above.
+
+The integer establishes existence and a strict comparison to a specific public certificate. The weighted packing search is heuristic. No upper bound matching this certificate is established for the enlarged library or for $\Theta(C_7)$. Independent local proposals can compete for the same separating coordinates; a proof of maximality would have to control these interactions. The public baseline, search snapshot, source attributions and reproduction commands are in the supplement. An AI assistant prepared the search, software and manuscript. This is an unsigned research draft.
+
+\paragraph{Exact cardinality.} Read the following lines as a single integer.
+{\small\begin{verbatim}
+13937433398004362097479532584008178786057676649969376659777854503672796949
+54386877307540639980620635180953389844473238242519048356492219835146953161
+55308966816110308209567380115363074212265046735920323701041859095874613185
+08186668865113171190737689616718125263469733322979795272080172162193191332
+1942880575608921668814469346569103836245815170413680852658409025
+\end{verbatim}}
+
+\begin{thebibliography}{9}\small
+\bibitem{shannon} C. E. Shannon, The zero error capacity of a noisy channel, \emph{IRE Transactions on Information Theory} 2 (1956). \href{https://doi.org/10.1109/TIT.1956.1056798}{DOI}.
+\bibitem{gao} Y. Gao, A recursive construction improving the lower bound on the Shannon capacity of $C_7$ (2026). \href{https://arxiv.org/abs/2607.27869}{arXiv:2607.27869}.
+\bibitem{bpz} P. Buys, S. Polak and J. Zuiddam, Lean-verified lower bounds for the Shannon capacity of odd cycles (2026). \href{https://arxiv.org/abs/2607.29681}{arXiv:2607.29681}.
+\bibitem{tandon} R. Tandon, Strengthening recursive constructions for zero-error Shannon capacity (2026). \href{https://arxiv.org/html/2608.30273v1}{arXiv:2608.30273v1}.
+\bibitem{inan} E. Inan, Shannon capacity of $C_7$ and $C_{13}$: certificates for new lower bounds (2026). \href{https://doi.org/10.5281/zenodo.24517880}{Zenodo data and software}. \href{https://github.com/teorth/optimizationproblems/pull/398}{Public submission}.
+\end{thebibliography}
+\end{document}

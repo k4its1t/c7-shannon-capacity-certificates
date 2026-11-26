@@ -1,0 +1,47 @@
+\section{Rebracketing a side code on R\"ohrig's tree}\label{sec:rebracket}
+R\"ohrig's rule takes inputs of lengths 40, 75 and 55. At a heterogeneous product, the neutral book must obey a transversal constraint. A side book may be any independent set in the left input space~\cite[Thm.~1]{tandon}. Thus the tree that builds a side book can differ from the tree defining the left input whose neutral neighborhood it must avoid. The resulting neighborhood count is the issue addressed below.
+
+\begin{theorem}\label{thm:main}
+There is an independent set of size $M_{\rm new}$ in $C_7^{\bx680}$ for which
+\[
+3.258839229186336776<M_{\rm new}^{1/680}<3.258839229186336777.
+\]
+In particular $\CycleCapacity>3.258839229186336776$. At the same dimension, R\"ohrig's deposited construction has root in $(3.258839160955833304,3.258839160955833305)$.
+\end{theorem}
+
+Write $X_i^0$ and $X_i^1=X_i^H\cup X_i^V$ for the neutral and one-sided classes of target factor $i$. Ordinary Gao multiplication makes the neutral class the union of the two products with equal bits, and the one-sided class the union of the two products with opposite bits. Induction identifies the neutral class of a product of $k$ target factors as the union of all rectangles $\prod_i X_i^{b_i}$ with even $\sum b_i$. For an individual source word $w$, record the flags
+\[
+ D_i(w_i)=\{b\in\{0,1\}:w_i\in N[X_i^b]\}.
+\]
+The product word lies in the target neutral neighborhood if and only if $0$ belongs to the sum of the $D_i(w_i)$ in $\mathbb Z/2\mathbb Z$. This follows from the coordinatewise definition of confusability and the union of rectangles. It includes cases where the two neighborhoods overlap.
+
+\begin{lemma}\label{lem:parity}
+Consider one rectangle of the source main code. In its $i$th factor let $(a_i,b_i,c_i,d_i)$ count words with flags $\varnothing,\{0\},\{1\},\{0,1\}$. The number of rectangle words outside the target neutral neighborhood is
+\[
+ \prod_i(a_i+b_i+c_i+d_i)-\prod_i(b_i+c_i+d_i)
+ +\tfrac12\left[\prod_i(b_i+c_i)-\prod_i(b_i-c_i)\right].
+\]
+\end{lemma}
+\begin{proof}
+A word with an empty flag in any factor is outside. The first two products count these words. Among tuples with all flags nonempty, a double flag permits both parities. For singleton flags the word is outside exactly when the number of $\{1\}$ factors is odd. Expanding the last two products counts these odd selections with coefficient one.
+\end{proof}
+
+This expression separates into four multiplicative weights on the source factors. The source main code is a disjoint sum of product blocks. Evaluate the ordinary Gao block recurrence four times on scalar weights and add its two main rows $B,R$ each time. The total-weight evaluation gives $j$; Lemma~\ref{lem:parity} gives $q=|J\setminus N[X_L^0]|$ from the four evaluations. A second implementation propagates the four flag counts jointly using R\"ohrig's product rule. Both procedures use the same atomic neighborhood counts.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}cccr@{}}\toprule
+Node & Ordered target widths & Source tree & $(j,q)$ for each side \\ \midrule
+\texttt{g0}&15,5,5,5,5&$1((23)(45))$&$(902583974572679503,319754406228821991)$\\
+\texttt{g1}&15,5,5&$1(23)$&$(6682034753199,2168034218823)$\\
+\texttt{g5}&15,5,5,10,10&$(45)(1(23))$&$(121948921004564910035951,44462880409319216709031)$\\ \bottomrule
+\end{tabular}
+\caption{The three changed products in R\"ohrig's numbering. Digits label entire factors in target coordinate order. Parentheses denote ordinary Gao multiplication of source gadgets.}\label{tab:rebracket}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use R\"ohrig's deposited left patterns and neutral books. For each row of Table~\ref{tab:rebracket}, assemble an ordinary Gao main code on the indicated source tree. For widths $5,10,15$ the source factors are $G_5,G_{10},G_{15}^{\rm het}$, respectively, as in R\"ohrig's reference-code convention. Apply the published automorphism $T(w_0,w_1,w_2,w_3,w_4)=(2-w_1,w_3,w_0,2-w_2,w_4)$ modulo seven to each five-coordinate block. Place the factors back at their indicated target positions. Gao's product lemma, the automorphism and the coordinate permutation preserve independence. Use this independent set for both side books. The width-15 targets in these rows have the published $15X$ neutral and combined one-sided sets. At width ten the analogous target sets are shared by the indicated orientations~\cite{tang,roehrig}. The atomic tables in the supplement are recomputed from the deposited five-dimensional graph data.
+
+For example the 25-coordinate side of \texttt{g1} changes from $((1\,2)\,3)$ to $(1\,(2\,3))$. The size rises from $6681986127279$ to $6682034753199$, and the count outside the target neighborhood rises from $2167394749159$ to $2168034218823$. The same $(j,q)$ pair for the same 25-coordinate target appears in Inan's intermediate Gao construction~\cite{inan}. We claim the combined witness and its restricted optimality. The calculation in Lemma~\ref{lem:parity} gives all rows of Table~\ref{tab:rebracket}. The fourth explicit heterogeneous node, \texttt{g2}, keeps its published side. Apply Tandon's heterogeneous product in each original position, then $S_{3b}$ and $K_{4a}$, as evaluated in~\eqref{eq:rec} and~\eqref{eq:bpz}. The block lengths still give $4(40+75+55)=680$. The resulting integer is printed in Appendix~\ref{app:size}. With $z=3258839229186336776$, the exact comparisons $z^{680}<10^{12240}M_{\rm new}<(z+1)^{680}$ give the stated interval. Applying the same test to the deposited integer gives the second interval.
+\end{proof}
+
+For discovery we recursively partitioned each multiset of at most five factors into two nonempty submultisets, combined their class tables, and merged identical results. This produced 9, 2, 1 and 30 distinct $(j,q)$ pairs for the four nodes \texttt{g0}, \texttt{g1}, \texttt{g2} and \texttt{g5}. We first evaluated changes to one side at a time with exact terminal counts. We then evaluated all $(9\cdot2\cdot1\cdot30)^2=291{,}600$ assignments of a pair of source books per node, keeping the four terminal copies identical. Exactly one assignment of count pairs achieved the maximum, namely Table~\ref{tab:rebracket} with the published \texttt{g2} pair. This last exhaustive computation is supplied in Python. Theorem~\ref{thm:main} only requires verification of the exhibited witness.

@@ -1,0 +1,35 @@
+[
+  {
+    "query": "repo:teorth/optimizationproblems \"680\" Shannon",
+    "total": 3,
+    "items": [
+      [
+        "https://github.com/teorth/optimizationproblems/pull/392",
+        "Improve C9, C47 and C49 lower bounds with verification certificates"
+      ],
+      [
+        "https://github.com/teorth/optimizationproblems/pull/296",
+        "C9: improved lower bound Theta(C_7) >= 3.258838705444608* (Shannon capacity of the 7-cycle)"
+      ],
+      [
+        "https://github.com/teorth/optimizationproblems/pull/293",
+        "C9: improved lower bound Theta(C_7) >= 3.258838705444608* (Shannon capacity of the 7-cycle)"
+      ]
+    ]
+  },
+  {
+    "query": "\"3.258838710861247064\"",
+    "total": 0,
+    "items": []
+  },
+  {
+    "query": "\"3.25883871\" \"Shannon\"",
+    "total": 0,
+    "items": []
+  },
+  {
+    "query": "repo:gomyway/c9-shannon-c7-lower-bound-certificate",
+    "total": 0,
+    "items": []
+  }
+]

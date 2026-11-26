@@ -1,0 +1,36 @@
+certificate certificate.json sha256 7c4ca095d1ec4b39c484e91d021d6fa891feeca2da52c5e3c16382f73f8bdbc0
+  derived C1   = 27488
+  derived C2   = 12839823
+  derived C3   = 14045805
+  derived C4   = 841760069965664
+  derived q15  = 12872271
+  11 certified HetGao left patterns reproduce Tan's gadgets
+  new count q = |T(I_25) \ N(X^0(Gao(G15X,G10)))| = 2168034218823  (j = |I| = 6682034753199; |X^0| = 4144293265882 checked)
+  new count q = |T(I_30) \ N(X^0(Gao(L(S<G15X,G10,P15X>),G5)))| = 840885528362080  (j = |I| = 2455687916341537; |X^0| = 1447569942446629 checked)
+  new count q = |T(I_20) \ N(X^0(Gao(G15AX,G5)))| = 5415710640  (j = |I| = 18184231617; |X^0| = 12014233081 checked)
+  new count q = |T(I_25) \ N(X^0(Gao(L(S<G15AX,G5,P15A8>),G5)))| = 2167394749159  (j = |I| = 6681986127279; |X^0| = 4144293265882 checked)
+  new count q = |T(I_30) \ N(X^0(Gao(G15AX,sG15AX)))| = 841149894373344  (j = |I| = 2455726444728097; |X^0| = 1447569942446629 checked)
+  new count q = |T(I_45) \ N(X^0(Gao(L(S<G15AX,sG15AX,P15A5>),sG15AX)))| = 44457037740952884957687  (j = |I| = 121947917749163375722991; |X^0| = 65190453891361524531442 checked)
+  new count q = |T(I_30) \ N(X^0(Gao(G15AX,sG15Ah)))| = 841760069965664  (j = |I| = 2455726444728097; |X^0| = 1446768903083453 checked)
+  new count q = |T(I_45) \ N(X^0(Gao(L(S<G15AX,sG15Ah,P15A8>),sG15Ah)))| = 44503522527412807055847  (j = |I| = 121947917749163375722991; |X^0| = 65158787861628362733026 checked)
+  g0     dim  35  {'name': 'g0', 'op': 'hetgao', 'pattern': 'N<S<G15X,G10,P15X>,G5>', 'R': 'G5'}
+  g1     dim  30  {'name': 'g1', 'op': 'hetgao', 'pattern': 'N<S<G15AX,G5,P15A8>,G5>', 'R': 'G5'}
+  g2     dim  30  {'name': 'g2', 'op': 'sigma', 'of': 'g1'}
+  g3     dim  75  {'name': 'g3', 'op': 'hetgao', 'pattern': 'N<S<G15AX,sG15AX,P15A5>,sG15AX>', 'R': 'g2'}
+  g4     dim  75  {'name': 'g4', 'op': 'sigma', 'of': 'g3'}
+  g5     dim  15  {'name': 'g5', 'op': 'hetgao', 'pattern': 'P10A-both-plus', 'R': 'G5'}
+  g6     dim  15  {'name': 'g6', 'op': 'sigma', 'of': 'g5'}
+  g7     dim  60  {'name': 'g7', 'op': 'hetgao', 'pattern': 'N<S<G15AX,sG15Ah,P15A8>,sG15Ah>', 'R': 'g6'}
+  g8     dim  60  {'name': 'g8', 'op': 'sigma', 'of': 'g7'}
+  subtree S3b('Phi(g0)', 'Phi(g4)', 'Phi(g8)'), dim 170
+  subtree S3b('Phi(g0)', 'Phi(g4)', 'Phi(g8)'), dim 170
+  subtree S3b('Phi(g0)', 'Phi(g4)', 'Phi(g8)'), dim 170
+  subtree S3b('Phi(g0)', 'Phi(g4)', 'Phi(g8)'), dim 170
+  top = K4a on 4 subtrees
+  M: 349 digits, dimension d = 680
+  strictly above the d = 600 certificate 3.258835653413235... (exact: M^600 > M_600^680)
+CERTIFIED  Theta(C_7) >= M^(1/680) >= 3.258838710861247   (exact: M^500 > M_Tan^680 and M*10^(8*680) > 325883262^680)
+PREVIOUS   Theta(C_7) >= M_Tan^(1/500) = 3.258832620353266...   [Tan2026], README value 3.25883262
+OK
+SAME-DIMENSION CHECK: M_new > M_original; decimal enclosure verified using integers.
+M_new - M_original = 8628292833505925195379858243058490823567694407012085619013724607122303624629250295963997387000397772379226638083663033058653878232517982041347683813201008380757844855701827145899212201155615970619784741467995622672033301793086354791638616988332225877494191320578849473948530256562076129883671297288385712321745820036726885800379524535185619968

@@ -1,0 +1,265 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\CycleCapacity}{\Theta(C_7)}
+\newcommand{\bx}{\boxtimes}
+\newcommand{\X}{X_{10}}
+\newcommand{\J}{J^{+}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\HH}{\operatorname{HetGao}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\bb}{\mathbf b}
+\DeclareMathOperator{\card}{card}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\title{Rebracketing side codes in a 680-coordinate\\construction for the seven-cycle}
+\author{\vspace{-1.5em}}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct an independent set in the 680th strong power of the seven-cycle giving $\Theta(C_7)>3.258839229186336776$. R\"ohrig's construction in the same dimension gives $3.258839160955833304\ldots$. Inan's public certificate includes higher values at dimensions 680 and 700. We retain its target tree and rebracket the ordinary Gao products that generate three auxiliary side codes. A parity count evaluates their intersections with the fixed target neighborhoods using four scalar product recursions. We also determine exact maxima for two finite codebook libraries on earlier trees. Tang's library has a unique optimum among $2^{56}$ ordered assignments, and R\"ohrig's published configuration uniquely maximizes its $2^{48}$ assignments before rebracketing. Integer certificates and a Lean~4 development verify the parity arithmetic, the two finite optima and the strict bound comparison. A separate geometric replay reconstructs the higher-dimensional inputs from the published base data.
+\end{abstract}
+
+\section{Introduction}
+A sender uses a memoryless channel whose seven input symbols have confusability graph $C_7$. Equal or neighboring symbols can produce an ambiguous observation. For a block of $d$ uses, two words are distinguishable with certainty if some coordinate separates their symbols. A set of pairwise distinguishable words is an independent set of the strong graph power $C_7^{\bx d}$. In the multiplicative convention for Shannon capacity~\cite{shannon},
+\[
+ \CycleCapacity=\sup_{d\ge1}\alpha(C_7^{\bx d})^{1/d}.
+\]
+An independent set of cardinality $M$ gives $\CycleCapacity\ge M^{1/d}$. Lov\'asz's upper bound is $7\cos(\pi/7)/(1+\cos(\pi/7))$~\cite{lovasz}. The gap between certified lower and upper bounds remains open.
+
+Recursive constructions carry auxiliary independent sets forward from one product to the next. A local choice can preserve the number of primary codewords and change the sizes of the sets available to later products. Tandon developed a heterogeneous product that makes this choice explicit~\cite{tandon}. One can now ask an extremal question with a definite search domain: with a particular tree, an admissible library at each node, and independent choices at each terminal position, what is the largest terminal code?
+
+Our first result improves R\"ohrig's value using rebracketed source codes at three side branches. The distinction between the geometry defining a target neighborhood and the product defining a source code permits a change of parentheses that preserves admissibility. A parity formula makes the changed intersections computable. We next prove two finite optimality theorems for the earlier libraries of Tang and R\"ohrig. A final empirical comparison examines how to select a single edit when four terminal positions must change together.
+
+\section{Prior constructions and scope of the claim}
+Polak and Schrijver exhibited a 367-word code of length five~\cite{ps}. Itty, Rosin, Carstensen and Reichman obtained a 134,753-word length-ten construction~\cite{itty}. Gao developed a recursive binary construction~\cite{gao}. Buys, Polak and Zuiddam (BPZ) introduced a seven-family representation and formalized lower bounds for several cycles in Lean~\cite{bpz}. Their rule and terminal-code library supplies the fixed upper portion of the present tree. Tandon's Theorem~1 supplies the heterogeneous product formulas, independent choices on the two side branches, and the required neighborhood counts. Tandon also proposed preserving multiple profiles when searching recursively~\cite[Secs.~3--5]{tandon}.
+
+Tang combined these ingredients in dimension 680 with top inputs of lengths $(35,75,60)$~\cite{tang}. R\"ohrig subsequently reported a 680-coordinate tree with inputs $(40,75,55)$, different internal product patterns, and the same BPZ top rule and terminal code~\cite{roehrig}. Its reported root exceeds $3.25883916095583330$. Table~\ref{tab:prior} identifies the comparators. The larger result was already in a public pull request on 24 November 2026. At the time of our search, the merged constant table still displayed Tang's entry~\cite{tracker}. A second open submission, by Emirhan Inan on 25 November 2026, reports a larger root on a different 700-coordinate tree~\cite{inan}. It uses flat label codes over the five-coordinate base, 272 exchanges for a ten-dimensional book, and deeper nested patterns. Its 680-coordinate nesting stage also exceeds the construction here. Inan already designs side codes independently of their targets and explicitly evaluates rearranged Gao factors on the same 25-coordinate target as our \texttt{g1}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llrl@{}}\toprule
+Construction & Distinguishing feature & $d$ & Lower bound, abbreviated \\ \midrule
+BPZ & Seven-family rules & 200 & $3.258805369885\ldots$\\
+Tandon & Heterogeneous recursion & 500 & $3.258832620353\ldots$\\
+Tang & Reference tree studied here & 680 & $3.258838705444\ldots$\\
+This work (Tang tree) & Unique maximizing assignment & 680 & $3.258838710861\ldots$\\
+R\"ohrig & Different left patterns and splits & 680 & $3.258839160955\ldots$\\
+This work & Rebracketed side codes & 680 & $3.258839229186\ldots$\\
+Inan, intermediate & Nesting stage & 680 & $3.258839995552\ldots$\\
+Inan, final & Flat label side codes and exchanges & 700 & $3.258840587664\ldots$\\ \bottomrule
+\end{tabular}
+\caption{Construction values. The two rows attributed to this work use Tang's and R\"ohrig's outer trees, respectively.}
+\label{tab:prior}
+\end{table}
+
+We searched the primary papers and their repositories, the optimization-problems ledger, and open as well as closed public submissions indexed by GitHub. We used exact decimal prefixes and combinations of the graph name, block length, codebook, and optimality. The source comparison found the ingredients and the broader search proposal in prior work. In the sources reviewed we found neither the specific rebracketed witness of Theorem~\ref{thm:main} nor the two finite-library equality cases of Theorems~\ref{thm:opt} and~\ref{thm:prior}. This statement is bounded by the public material and date in the accompanying search record. Multilinearity, convex interpolation, and first-order scoring are standard mathematical operations.
+
+\input{rebracket}
+
+\section{A local substitution on Tang's tree}\label{sec:construct}
+Write $p=(a,t,s,o,h,v)$ for a gadget profile. Here $a$ counts main codewords, $t$ counts selected private pairs, and $s$ counts auxiliary words. The two transversals of the selected private pairs determine three disjoint auxiliary classes. The sizes $o,h,v$ count auxiliary words confusable with neither transversal, with the horizontal transversal alone, and with the vertical transversal alone. Thus $s=o+h+v$. Use $(A,T,S,O,H,V)$ for the right profile. For a neutral book write $(j_0,o_0,h_0,v_0)$ for its size and its partition relative to the left transversals. For each side book $J$ write $(j,q)=(|J|,|J\setminus N[X_L^0]|)$, where $N[\cdot]$ is the closed neighborhood of the left neutral class.
+
+The product auxiliary set is
+\[
+ (J_0\times X_R^0)\cup(J_H\times X_R^H)\cup(J_V\times X_R^V).
+\]
+The left neutral book obeys the transversal condition in Tandon's Theorem~1. Each side book must be independent. Right classes are disjoint subsets of an independent set, so the same side book may be used twice. With $j_H,q_H,j_V,q_V$ defined above, the propagation formulas~\cite[Thm.~1]{tandon} are
+\begin{align}
+a'&=(a-t)(A-T)+tS+sT,&t'&=tO+oT,\nonumber\\
+s'&=j_0O+j_HH+j_VV,&o'&=o_0O+q_HH+q_VV,\label{eq:rec}\\
+h'&=h_0O+(j_V-q_V)V,&v'&=v_0O+(j_H-q_H)H.\nonumber
+\end{align}
+For the substitution, take the explicit node \texttt{g5} in Tang's certificate. Its left and right inputs are $\G_{10}^{A}$ and $\G_5$. Use the same neutral book $\X$ and change the reference triple $(\X,\J,\X)$ to $(\X,\J,\J)$. This address denotes the 15-coordinate output node. The earlier occurrences inside fixed left patterns retain their upstream definitions. Both side books have already been certified~\cite[Eqs.~(109)--(112), App.~B]{tandon}. Their $(j,q)$ pairs are $(134689,28980)$ for $\X$ and $(134753,27488)$ for $\J$. The right auxiliary class sizes are $(322,26,19)$.
+
+\begin{proposition}\label{prop:root}
+The substitution yields an independent set of size $M_*$ in $C_7^{\bx680}$. Its root satisfies
+\[
+3.258838710861247064\le M_*^{1/680}<3.258838710861247065.
+\]
+\end{proposition}
+\begin{proof}
+The side independence condition holds for $\J$ on both branches. Only the 19 vertical fibers change. Equation~\eqref{eq:rec} gives
+\[
+  (\Delta s,\Delta o,\Delta h,\Delta v)=19(64,-1492,1556,0).
+\]
+The new profile is $(49495055,2504616,49433743,35275258,5978027,8180458)$. The operations $\sigma$ and $\Phi$ exchange the last two auxiliary classes and map the result to seven labels, respectively. In label order $B,N,A,D,O,H,V$, the map is $\Phi(p)=(a-t,o,v,h,t,t,t)$. The changed gadget is swapped and used as the right input to the 45-coordinate left pattern of \texttt{g7}. Its product is again swapped. All certified neighborhood counts used in that surrounding product depend solely on its fixed left input.
+
+Let $x,y,z$ be the resulting three BPZ vectors. If $S_{3b,\ell}$ denotes the label words for output $\ell$, and $K_{4a}$ the terminal words, set
+\begin{equation}
+ b_\ell=\sum_{ijk\in S_{3b,\ell}}x_i y_j z_k,\qquad
+ F(u_1,u_2,u_3,u_4)=\sum_{w\in K_{4a}}\prod_{p=1}^4(u_p)_{w_p}.\label{eq:bpz}
+\end{equation}
+The BPZ separation conditions give a coordinate separating the blocks associated with any two distinct words in one output family or in the terminal code. Each block is independently coded in all its factors. The block cardinalities therefore add as in~\eqref{eq:bpz}. Applying $F$ to four copies of $b$ gives dimension $4(35+75+60)=680$ and the deposited integer $M_*$ identified in Appendix~\ref{app:size}. For $m=3258838710861247064$, direct integer powers give $m^{680}\le 10^{12240}M_*<(m+1)^{680}$. This proves the enclosure.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small\begin{tabular}{@{}ccl@{}}\toprule
+$J_H$ & $J_V$ & 680th root truncated to 18 decimals \\ \midrule
+$\X$ & $\X$ & 3.258838642306283205 \\
+$\X$ & $\J$ & 3.258838647729265673 \\
+$\J$ & $\X$ & 3.258838705444608832 (Tang) \\
+$\J$ & $\J$ & 3.258838710861247064 \\ \bottomrule
+\end{tabular}
+\caption{One node varies in the reference tree. The local main code has 49,495,055 words for every row.}
+\label{tab:local}
+\end{table}
+
+\section{An exact maximum with independently editable positions}\label{sec:lib}
+At each explicit heterogeneous node, the neutral book can be the reference neutral book or the left gadget's auxiliary set $X_L$. Each side can use the reference horizontal book, the reference vertical book, or $X_L$. The latter satisfies $|X_L\setminus N[X_L^0]|=|X_L|-|X_L^0|$ by independence. Identify choices with equal count tuples at the same node. Equation~\eqref{eq:rec} shows that this identification preserves every subsequent profile in the fixed tree. The uniqueness assertion below refers to these assignments of count tuples.
+
+\begin{table}[ht]
+\centering\small\begin{tabular}{@{}cccrr@{}}\toprule
+Node & Right input & Left dimension & Output dimension & Choices \\ \midrule
+\texttt{g0} & $\G_5$ & 30 & 35 & 8\\
+\texttt{g1} & $\G_5$ & 25 & 30 & 8\\
+\texttt{g3} & $\sigma(\texttt{g1})$ & 45 & 75 & 8\\
+\texttt{g5} & $\G_5$ & 10 & 15 & 4\\
+\texttt{g7} & $\sigma(\texttt{g5})$ & 45 & 60 & 8\\ \bottomrule
+\end{tabular}
+\caption{Editable nodes in one terminal position. The three inputs to $S_{3b}$ are $\Phi(\texttt{g0}),\Phi(\sigma(\texttt{g3})),\Phi(\sigma(\texttt{g7}))$. Full left profiles and book tuples appear in the supplement.}\label{tab:nodes}
+\end{table}
+Index the choices in Table~\ref{tab:nodes} in mixed radix $(8,8,8,4,8)$, with the last digit varying fastest. All zeroes encode the reference. The assignment $(0,0,0,1,0)$ has index 8. Write $b_i$ for the seven-vector obtained at index $i$, and $b_*=b_8$.
+
+\begin{theorem}\label{thm:opt}
+For every ordered quadruple of indices $0\le i,j,k,l<16384$,
+\[
+ F(b_i,b_j,b_k,b_l)\le M_*.
+\]
+Equality holds exactly when $i=j=k=l=8$.
+\end{theorem}
+
+\begin{proof}
+Enumeration by~\eqref{eq:rec} and~\eqref{eq:bpz} gives $16,384$ distinct vectors. Each has $b_O=0$, $b_H=b_V$ and five positive remaining coordinates. Drop $O$, identify $V$ with $H$, and write $u=(b_B,b_N,b_A,b_D,b_H)$. Use $u_*$ for the winning vector and the same symbol $F$ for the reduced multilinear form.
+
+First fix three positions. In the remaining position $p$, the advantage of replacing $u$ by $u_*$ is
+\begin{equation}
+ (u_*-u)\cdot w_p,\qquad
+ (w_p)_a=\sum_{w\in K_{4a}:w_p=a}\prod_{q\ne p}(u_q)_{w_q},\label{eq:diff}
+\end{equation}
+with terms grouped after the label identification. Each component is trilinear in the context vectors. Normalize each context vector by its positive $B$ component and write $(1,x,y,z,h)$ for the result. In the transformed coordinates
+\[
+ (x,\; y+0.310x,\; z+0.500x,\;h-0.326x),
+\]
+all 16,384 points lie in the closed box with the following integer endpoints, scaled by $10^{-7}$:
+\[
+ L=(2065238,4503161,5290861,-59376),\qquad
+ U=(2378735,4705485,5483477,-41841).
+\]
+These endpoints are obtained by flooring the minima and ceiling the maxima outwards. The slopes are rational parameters selected during certificate search. Exact containment is checked for every candidate.
+
+A point in the box is a convex combination of its 16 corners: in each coordinate use its two linear interpolation weights and take their fourfold products. Undo the affine transformation to obtain the same representation for each normalized context. By trilinearity and positivity of the normalization factors, strict positivity of~\eqref{eq:diff} for $16^3$ triples of corners implies strict positivity for every actual triple.
+
+For every index outside $\{0,8\}$, the integer certificate verifies this strict inequality at every position. One implementation divides each corner weight vector by its positive first entry, encloses its components on a $10^{-10}$ grid, and accumulates an outward bound on the dot product using the signs of $u_*-u$. A second implementation proves it by positive combinations in Lean, as described below. Hence a quadruple using any excluded candidate is strictly improved in that position for every setting of its other positions. Replacing all excluded candidates reduces the comparison to the 16 ordered quadruples in $\{0,8\}^4$. Direct integer evaluation finds equality only at $(8,8,8,8)$.
+\end{proof}
+
+The quantified domain has $16384^4=2^{56}$ elements. Fixing a single editable node definition across all four positions gives 31 nontrivial edits of the reference. Exactly one yields a strict improvement. The 16,384 assignments with all four positions tied also attain their maximum at index 8. Replacing nested left patterns or changing top dimensions gives a different optimization problem, as the larger value in Table~\ref{tab:prior} demonstrates.
+
+\section{Formal verification in Lean}\label{sec:lean}
+The theorem \texttt{C7.terminal\_optimum} quantifies over four values of type \texttt{Fin 16384}. It evaluates the terminal word list on the seven-coordinate results of the recursive arithmetic, bounds the integer value by $M_*$, and characterizes equality by the four indices. The data module contains the five fixed left profiles, the per-node book tuples and the base profile. The node recursion and word sums compute every candidate.
+
+\paragraph{Transport from a finite generating set.}
+The Lean proof uses integer cones to check the strict replacement step. For a finite list of integer rays $R$, a certificate for an integer vector $x$ consists of an integer $k>0$ and nonnegative integers $a_r$, at least one positive, satisfying
+\[
+ kx=\sum_{r\in R}a_r r.
+\]
+Every integer linear functional positive on the participating rays is then positive at $x$. The lemma \texttt{coverSound} proves this implication using additivity, homogeneity, and integer order. The context certificates are obtained from the 16 rational corners in Section~\ref{sec:lib} by clearing denominators. Lean checks each vector identity and the coefficient signs. It can therefore use the context representations independently in the three arguments of~\eqref{eq:diff}.
+
+For each excluded index $i$, put $d_i=u_*-u_i$ and $m_i=\max_j|(d_i)_j|$. A second list contains 407 signed vectors $r$ and the five standard coordinate vectors. For each $i$ the checker finds an $r$ for which
+\[
+ 10^8d_i=m_i r+\sum_{j=1}^5 e_j\bigl(10^8(d_i)_j-m_i r_j\bigr)
+\]
+has nonnegative coefficients and positive total weight. During discovery, normalized differences were grouped by coordinatewise lower bounds. The grouping used approximate scores. The resulting signed vectors are candidate witnesses and undergo exact tests. Every signed ray and unit ray has positive contraction against the $16^3$ corner triples in the first slot. The lists can be reused in the other positions because Lean proves the permutation identities $(12)(34)$, $(13)(24)$ and $(14)(23)$ for the reduced terminal polynomial. Four applications of the cone lemma give strict improvement for any excluded state. The proof replaces those states, tracks strictness, and checks the surviving quadruples.
+
+\paragraph{Parity and the improved construction.}
+In \texttt{C7.Rebracket}, Lean proves associativity and commutativity of the two-bit neighborhood operation, multiplicativity of the four scalar weights, and the identity recovering the outside count. The program evaluates the new trees from their atomic input tables and composes their side counts with the four left patterns. Theorems \texttt{witness\_size}, \texttt{beats\_roehrig} and \texttt{strict\_decimal} verify the literal terminal word sum, the comparison of integers and the strict decimal enclosure.
+
+\paragraph{Connection to graph geometry.}
+The ternary profile formula agrees with the literal $S_{3b}$ lists, and the reduced polynomial agrees with the original $K_{4a}$ word sum after lifting. Lean proves both identities and checks the lift condition for all 16,384 seven-vectors. It also checks the label separation tests and the five-dimensional main and auxiliary sets, eight private pairs, complementary transversals, and class sizes. The interpretation of these integers as code sizes uses the heterogeneous product theorem and the geometric meanings of the left-library counts. The higher-dimensional neighborhood counts and their construction histories are checked by geometric replay in Python. A Lean proof of the capacity inequality starting at the graph definition would additionally need that geometry-to-profile bridge.
+
+The project builds with Lean~4.8.0 and its bundled libraries. Small numerical assertions use ordinary reduction. Large finite computations use \texttt{native\_decide}, so their trust base includes Lean's native evaluation mechanism. The supplement records the output of \texttt{\#print axioms}, including \texttt{Lean.ofReduceBool} for the main theorem. The sources contain no new axioms or proof placeholders. BPZ's Lean development~\cite{bpz} proves earlier graph bounds.
+
+\section{Selecting edits under a verification budget}\label{sec:experiment}
+\paragraph{Question and split.}
+An algorithm receives a reference tree and its 31 legal single-node edits. Each edit is shared across all terminal positions. The task is to rank candidates before a full terminal evaluation, either to find an improvement or to identify the best edit in the list. Full enumeration supplies the labels. Candidate generation was fixed throughout.
+
+For training we used $S_{3a},S_{3c},S_{3e}$, all six permutations of the three input vectors and terminal code $K_{3a}$ or $K_{4a}$, giving 36 configurations. For evaluation we used $S_{3d},S_{3f},S_{3g},S_{3h}$ and all six input orders. The resulting vector and the fixed $\Phi(\G_5)$ pass through $S_{2a}$ or $S_{2b}$, in that order, before $K_{4b}$. This gives 48 test trees of dimension $4(170+5)=700$. The original 680-coordinate tree was reserved as a development example. The split, features, ridge penalty, metrics and tie-breaking rule were fixed before generating these labels. The finite-optimality certificate was developed separately in exploratory work.
+
+\paragraph{Scoring.}
+Write $b$ for the unedited terminal input, $\delta$ for its vector change and $k$ for the terminal arity. The first-order score for a shared edit is
+\[
+ D(\delta)=\sum_{p=1}^k\sum_a \delta_a
+     \sum_{w:w_p=a}\prod_{q\ne p} b_{w_q}.
+\]
+For one edited occurrence this gives the exact finite difference. Shared edits can have additional terms of degrees two through $k$ in $\delta$. For instance, moving from $(10,10)$ to $(20,1)$ in $xy$ gives first-order change $+10$ and actual change $-80$.
+
+The local heuristic uses fractional growth in auxiliary size at the changed node. Immediate main size is tied across all candidates. The learned baseline fits one seven-dimensional linear regressor to the relative terminal gain $(M'-M)/M$. Its input is $\delta/(\sum_j b_j)$, scaled by training-column root mean squares. The fit has zero intercept and uses a $10^{-3}$ ridge penalty on mean squared loss. SHA-256 of the configuration and edit identifiers deterministically breaks score ties. For a uniform random ordering we compute the expectation without replacement. With $g>0$ improving edits among $n=31$ candidates, for example, the expected first-improvement rank is $(n+1)/(g+1)$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Method & Best at 1 & Gain at 1 & Gain by 3 & First gain rank$^\dagger$\\ \midrule
+Uniform (expected) & 3.23\% & 50.27\% & 74.42\% & 4.39\\
+Local auxiliary growth & 12/48 & 45/48 & 45/48 & 1.00\\
+Ridge regression & 25/48 & 36/48 & 36/48 & 3.82\\
+Terminal first order & 48/48 & 45/48 & 45/48 & 1.00\\ \bottomrule
+\end{tabular}
+\caption{Held-out configurations. Best at 1 includes the least damaging edit when all edits fail to improve. $^\dagger$Mean first-gain rank is conditional on the 45 configurations admitting a strict gain. Uniform entries are analytic expectations.}\label{tab:bench}
+\end{table}
+The best edit occurred at \texttt{g3} on 22 tests, at \texttt{g7} on 14, and at \texttt{g5} on 12. Terminal first-order scoring identified a best edit in all three groups (Table~\ref{tab:bench}). Local auxiliary growth found a gain whenever one existed and selected the best edit on 12 tests. The regressor learns shared weights across training configurations, whereas the analytic score uses the test rule's explicit terminal weights. These configurations share lower gadgets and include permutations of the same inputs. The table describes this finite family. The budget counts terminal cardinality evaluations after ranking. Feature propagation, analytic setup, training, and geometric verification have different costs. Wall-clock speedup was not measured.
+
+\section{A second finite optimum and the scope of the search}\label{sec:limits}
+R\"ohrig's certificate tests how much the result depends on the tree. We compared its deposited 349-digit cardinality with $M_*$ at the same dimension. Tang's checker accepts that certificate, and R\"ohrig's alternate neighborhood-counting routine reproduces its exact integer. Its different top input lengths already put it outside Theorem~\ref{thm:opt}. The explicit node named \texttt{g5} in the two certificates denotes different products.
+
+\input{external-result}
+
+Three choices delimit the extremal theorem: the left construction histories, the per-node library, and the BPZ upper tree. Additional independent sets can give new $(j,q)$ values. Different nested left inputs can also change neutral-neighborhood counts. Both changes require geometric certification. Where the library is known, an analytic score supplies a baseline for ranking it. A learning-based approach to proposing new books could instead be evaluated by the best certified code size attained under a matched geometric verification-time budget.
+
+\section*{Data, code, and disclosure}
+The supplement contains the manuscript source, Lean project and audit transcript, Python replay scripts, finite library, numerical witnesses, and per-candidate outcomes. The reproducibility guide identifies the upstream data revisions. An AI assistant carried out the search, implemented the verifiers and prepared the proofs and manuscript. The author line is open for human review. The numerical certificate can be checked independently of the discovery code.
+
+\appendix
+\section{Exact cardinality and verification commands}\label{app:size}
+The following is $M_{\rm new}$ in Theorem~\ref{thm:main}. Concatenate its lines.
+\input{new-cardinality}
+
+The Tang-tree integer $M_*$ is deposited as \texttt{M} in the winning certificate in the node-selection directory. For Inan's deposited 700-coordinate integer $M_{700}$, the comparison $M_{\rm new}^{35}<M_{700}^{34}$ orders their roots exactly. The Lean theorem \texttt{inan\_larger} verifies this inequality; \texttt{inan680\_larger} compares the two 680-coordinate integers directly.
+The supplement has a top-level README. The commands in its \texttt{lean/} directory are
+\begin{verbatim}
+lake build
+lake env lean Audit.lean
+\end{verbatim}
+The first checks the base data, rule identities, finite optima, rebracketed arithmetic and root bounds. The second lists the logical dependencies. The script \texttt{stronger/verify\_bound.py} checks the improved witness, with an optional full geometric replay. The node-selection directory contains \texttt{benchmark.py}, \texttt{optimize.py}, and \texttt{global\_proof.py}. Running these in order reproduces the edit-ranking experiment and the interval certificate. Its \texttt{replay\_winner.py} accepts the pinned Tang checkout and rebuilds the changed construction.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}p{.45\linewidth}p{.45\linewidth}@{}}\toprule
+Object & Evidence supplied \\ \midrule
+Base independent sets, private pairs, class sizes & Explicit words, Lean and upstream Python \\
+Higher-dimensional neutral and side counts & Geometric Python replay and published product theorems \\
+Top label separation and arithmetic identities & Word lists and Lean checks \\
+Unique maxima on both original libraries & Lean theorems and separate Python interval certificates \\
+New side books and strict comparison & Four-state and parity-character counts, Lean and integer comparisons \\
+Single-edit ranking outcomes & Exhaustive labels and deterministic scripts \\ \bottomrule
+\end{tabular}
+\caption{Verification scope. The optimality implementations share the underlying numerical library and word lists.}
+\end{table}
+\begin{thebibliography}{99}\small
+\bibitem{shannon} C. E. Shannon. The zero error capacity of a noisy channel. \emph{IRE Transactions on Information Theory} 2(3), 8--19 (1956). \href{https://doi.org/10.1109/TIT.1956.1056798}{DOI}.
+\bibitem{lovasz} L. Lov\'asz. On the Shannon capacity of a graph. \emph{IEEE Transactions on Information Theory} 25(1), 1--7 (1979). \href{https://doi.org/10.1109/TIT.1979.1055985}{DOI}.
+\bibitem{ps} S. Polak and A. Schrijver. New lower bound on the Shannon capacity of $C_7$ from circular graphs. \emph{Information Processing Letters} 143, 37--40 (2019). \href{https://doi.org/10.1016/j.ipl.2018.11.006}{DOI}.
+\bibitem{itty} N. Itty, C. D. Rosin, C. Carstensen and D. Reichman. Improved lower bounds for the Shannon capacity of odd cycles (2026). \href{https://arxiv.org/abs/2607.21517}{arXiv:2607.21517}.
+\bibitem{gao} Y. Gao. A recursive construction improving the lower bound on the Shannon capacity of $C_7$ (2026). \href{https://arxiv.org/abs/2607.27869}{arXiv:2607.27869}.
+\bibitem{bpz} P. Buys, S. Polak and J. Zuiddam. Lean-verified lower bounds for the Shannon capacity of odd cycles (2026). \href{https://arxiv.org/abs/2607.29681}{arXiv:2607.29681}. \href{https://github.com/spectra-research/shannon-capacity-lean/tree/aa21eeb12b75b0413d3fa9fb4208b5d0bf2c4d65}{Rule repository}.
+\bibitem{tandon} R. Tandon. Strengthening recursive constructions for zero-error Shannon capacity (2026). \href{https://arxiv.org/html/2608.30273v1}{arXiv:2608.30273v1}.
+\bibitem{tang} L. Tang. A 680-coordinate certificate for the Shannon capacity of $C_7$ (2026). \href{https://github.com/gomyway/c9-shannon-c7-lower-bound-certificate/tree/b5d6c2c2c981f89f5c62f3db9d26dab045464f81}{Certificate and verifier, revision b5d6c2c2c981}. \href{https://github.com/teorth/optimizationproblems/pull/296}{Tracker submission}.
+\bibitem{roehrig} A. R\"ohrig. A dimension-680 lower bound for the Shannon capacity of the 7-cycle (2026). \href{https://github.com/AndreRoehrig/optimization-constants-certificates/blob/812a0aa62e5ca32d6c3d09efa98045dca0bc6489/notes/c9.md}{Certificate note, revision 812a0aa62e5c}. \href{https://github.com/teorth/optimizationproblems/pull/392}{Public submission, 24 November 2026}.
+\bibitem{inan} E. Inan. Certificates for new lower bounds on the Shannon capacity of $C_7$ and $C_{13}$ (2026). \href{https://doi.org/10.5281/zenodo.24517880}{Zenodo data release}. \href{https://github.com/teorth/optimizationproblems/pull/398}{Public submission, 25 November 2026}.
+\bibitem{tracker} Optimization Problems. \href{https://teorth.github.io/optimizationproblems/constants/9a.html}{Shannon capacity of the 7-cycle, entry 9a}. Consulted 25 November 2026.
+\end{thebibliography}
+\end{document}

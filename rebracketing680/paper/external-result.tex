@@ -1,0 +1,12 @@
+Let the four explicit heterogeneous nodes of R\"ohrig's tree each choose from the reference and own-auxiliary books as in Section~\ref{sec:lib}. The ordinary Gao node, its two inputs, the nested left patterns, and $S_{3b},K_{4a}$ are fixed. There are eight distinct tuples at each editable node. Index a terminal profile by the four base-eight digits in order \texttt{g0}, \texttt{g1}, \texttt{g2}, \texttt{g5}, with zero denoting the published choice.
+
+\begin{theorem}\label{thm:prior}
+Among the $4096^4=2^{48}$ ordered assignments to the four terminal positions in this library, the unique maximizing tuple of indices is $(0,0,0,0)$. Its cardinality is R\"ohrig's published integer.
+\end{theorem}
+\begin{proof}
+The recursion yields 4,096 distinct seven-vectors with $b_O=0$ and $b_H=b_V$. In the transformed coordinates of Section~\ref{sec:lib}, the box endpoints, scaled by $10^{-7}$, are
+\[
+ (2042090,4631355,5162652,-61996),\qquad(2359747,4831856,5350110,-41573).
+\] For this library 247 signed rays and five coordinate rays certify that the difference between index zero and every other index is strictly positive against each of the $16^3$ corner contexts. The same cone argument and position symmetries as for Theorem~\ref{thm:opt} give strict replacement in every position. The deposited cardinality is obtained at the all-zero tuple. The supplement verifies the result by both interval arithmetic and the Lean theorem \texttt{C7.Prior.terminal\_optimum}.
+\end{proof}
+The witness in Theorem~\ref{thm:main} enlarges three side-book libraries; this explains how a unique optimum in Theorem~\ref{thm:prior} admits a strict improvement on the same outer tree.
