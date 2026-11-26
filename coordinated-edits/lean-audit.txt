@@ -1,0 +1,20 @@
+'Inan700.base_checked' depends on axioms: [propext, Lean.ofReduceBool]
+'Inan700.local_geometry_and_counts' depends on axioms: [propext, Lean.ofReduceBool]
+'Inan700.new_integer' depends on axioms: [Lean.ofReduceBool]
+'Inan700.strictly_better' does not depend on any axioms
+'Inan700.strict_root_interval' depends on axioms: [Lean.ofReduceBool]
+'Inan700.original_integer' depends on axioms: [Lean.ofReduceBool]
+'Inan700.top_separations' depends on axioms: [Lean.ofReduceBool]
+'Inan700.product_separation' does not depend on any axioms
+'Coordination.encoding_correct' does not depend on any axioms
+'Coordination.fixed_rows_separate' does not depend on any axioms
+'Coordination.prefix_betweenness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Coordination.all_or_none' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Inan700.beats_previous_paired' does not depend on any axioms
+'Barrier.verified_tables' depends on axioms: [propext, Lean.ofReduceBool]
+'Barrier.levels_order' depends on axioms: [Lean.ofReduceBool]
+'Barrier.top_agrees' depends on axioms: [Lean.ofReduceBool]
+'Barrier.cutStep' depends on axioms: [Lean.ofReduceBool]
+'Barrier.cannot_avoid_dip' depends on axioms: [Lean.ofReduceBool]
+'Barrier.witnesses' depends on axioms: [Lean.ofReduceBool]
+'Barrier.no_terminal_nondecreasing_route_at_two' depends on axioms: [Lean.ofReduceBool]

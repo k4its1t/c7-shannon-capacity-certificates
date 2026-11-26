@@ -1,0 +1,3 @@
+All 4096 mixed-clause systems on three editable coordinates passed.
+Cyclic constructions checked directly in C7 for widths 2 through 10.
+All 4096 Betweenness instances on four elements passed.

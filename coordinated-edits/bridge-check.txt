@@ -1,0 +1,5 @@
+57 fixed rows; 11 surviving rectangles; all feasible pairs have one row from each class.
+D-to-E active constraints (old -> new separator): {'NNVD': ((4,), (3,)), 'NVNA': ((2,), (4,)), 'NVVV': ((2,), (3,))}
+Strictly ordered terminal offsets in q: [-169744, -169296, 0, 448, 174688, 175136]
+Smallest cross-class row distance: 2
+Optimal batch without loss = 3; exact best worst q deficit for caps 1 and 2 = 169296.

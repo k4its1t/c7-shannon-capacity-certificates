@@ -1,0 +1,295 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
+  pdftitle={Coordinated Edits of Rectangle Codes for the Shannon Capacity of the Seven-Cycle},
+  pdfauthor={}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\SevenCapacity}{\Theta(C_7)}
+\newcommand{\jj}{J_{+}}
+\newcommand{\rowname}[1]{\texttt{#1}}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{0.85}
+\title{Coordinated Edits of Rectangle Codes for the\\ Shannon Capacity of the Seven-Cycle}
+\author{\vspace{-2.0em}}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a zero-error code in the 700th strong power of the seven-cycle whose cardinality has 700th root greater than $3.258840600867091819$. This strictly improves Inan's public code at the same block length. We keep the upper product rules fixed and change the five-coordinate factors of selected rectangles. One step in the construction admits an exact analysis. With 57 rectangles fixed and two free to vary over a fourteen-factor library, every route to the optimum that preserves or increases terminal cardinality must change at least three factors in one step. A two-step route attains this threshold. With at most two edits per step, the outside-neighborhood count must fall by at least $169{,}296$ below its starting value, and a six-step route attains the loss. We characterize the batch size for direct edits using strongly connected components and prove that deciding whether single edits suffice is NP-complete in the variable-width setting. The supplement supplies the explicit code, exact search and Lean~4 checks of the winning construction and its local obstruction.
+\end{abstract}
+
+\section{Introduction}
+A zero-error code for a channel selects inputs whose outputs cannot be confused. For a confusability graph $G$, the largest such code at block length $d$ has size $\alpha(G^{\boxtimes d})$, where $\boxtimes$ denotes the strong graph product. The multiplicative Shannon capacity is
+\[
+\Theta(G)=\sup_{d\ge1}\alpha(G^{\boxtimes d})^{1/d}.
+\]
+A single independent set therefore gives a lower bound. For the seven-cycle $C_7$ the exact capacity is open. Lov\'asz's theta bound gives $\SevenCapacity\le 7\cos(\pi/7)/(1+\cos(\pi/7))\approx3.3177$~\cite{shannon,lovasz}. This paper concerns the constructive side of the gap.
+
+Polak and Schrijver constructed 367 words in length five~\cite{ps}. Itty et al. obtained a ten-coordinate construction of size 134,753~\cite{itty}. Gao's recursive product~\cite{gao}, the seven-family rules of Buys, Polak and Zuiddam (BPZ)~\cite{bpz}, and Tandon's heterogeneous product~\cite{tandon} allow a small code to be used inside a much larger one. Tandon showed that two intermediate codes of equal size can contribute differently to the final count through their auxiliary sets. Inan used flat label codes, nested products, and 272 exchanges in a ten-coordinate side code to obtain the benchmark $3.258840587664197635\ldots$ in length 700~\cite{inan}.
+
+A label in Inan's flat code specifies an entire five-coordinate independent set. Repeated occurrences of a label can have different separation duties. One occurrence may be the only factor distinguishing two product rectangles, while a different occurrence of the same label may be changed freely. We exploit this distinction within the rectangles of Inan's construction.
+
+\begin{theorem}[Same-length improvement]\label{thm:capacity}
+There is an independent set of cardinality $M$ in $C_7^{\boxtimes700}$ with
+\[
+  3.258840600867091819 < M^{1/700} < 3.258840600867091820 .
+\]
+Its cardinality strictly exceeds that of Inan's deposited 700-coordinate code.
+\end{theorem}
+The improvement in the multiplicative rate is about $1.32029\times10^{-8}$. A second question arises from the construction itself. Can the improved code be found by legal edits that never reduce the final number of words? For one subproblem on the winning tree, the answer depends on how many factors an edit is allowed to change. We prove that three suffice and two cannot suffice, even with arbitrary intermediate choices in the library (Theorem~\ref{thm:barrier}). The proof identifies the coordinates that must move together in one realizing step and gives a sharp bound on the temporary loss for smaller steps.
+
+An earlier study certified unique maxima in specified 680-coordinate libraries containing $2^{56}$ ordered assignments on Tang's tree and $2^{48}$ on R\"ohrig's tree~\cite{prior}. Rebracketing three auxiliary codes improved R\"ohrig's same-length construction, but Inan's intermediate 680-coordinate code already gives a larger bound~\cite{roehrig,prior,inan}. Our numerical comparator throughout is Inan's 700-coordinate integer. The finite optimality assertions below specify both the initial code and the permitted replacements.
+
+\section{Construction of the 700-coordinate code}\label{sec:code}
+Write $N[S]$ for the closed confusability neighborhood of $S$. Two symbols of $C_7$ are confusable if their difference modulo seven is $0$ or $\pm1$; two words are confusable if this holds in every coordinate. For independent sets $S,T$, write $S\perp T$ when $N[S]\cap T=\varnothing$.
+
+\paragraph{Occurrence-specific factors.}
+In label order $B,N,A,D,O,H,V$, the seven base families $F_a\subseteq(\mathbb Z/7)^5$ have sizes $(359,322,19,26,8,8,8)$. For a width-$k$ label word $u$ in Inan's list $W_k$, choose a nonempty independent factor $S_{u,i}$ in each position. Initially $S_{u,i}=F_{u_i}$. The side code is the union of rectangles
+\[
+ R_u=\prod_{i=1}^k T(S_{u,i}),\qquad
+ T(x_0,x_1,x_2,x_3,x_4)=(x_0,2-x_2,x_4,x_1,2-x_3)\pmod 7 .
+\]
+The signed coordinate permutation and translation $T$ preserve confusability.
+
+\begin{lemma}[Rectangles and separators]\label{lem:packing}
+Two such rectangles are separated precisely when some $i$ satisfies $S_{u,i}\perp S_{v,i}$. If this holds for every distinct pair, their union is independent and its size is $\sum_{u\in W_k}\prod_i|S_{u,i}|$.
+\end{lemma}
+\begin{proof}
+A separating factor distinguishes every cross-rectangle pair of words. If none separates, choose a confusable pair in each factor and take the two product words. Within a single rectangle distinct words differ in an independent factor. Separated rectangles are disjoint, so their sizes add.
+\end{proof}
+
+For the initial packing we fixed a row and a column, and excluded the neighborhoods imposed by rows with no separator elsewhere. Small remaining graphs admit weighted independent-set searches by components and branching. On larger graphs we screened local exchanges and packed compatible proposals. Integer masks then tested the selected factors against every other row. For example, the first $N$ of the label word $NHNN$ can be changed while its other $N$ factors are retained~\cite{prior}. Only seven additional five-coordinate sets are needed across all five widths. Table~\ref{tab:side} describes the final packing relative to Inan's label assignment. Factor changes are counted with the row assignment stored in the witness.
+
+\paragraph{The relevant side count.}
+For a side book $J$, Tandon's recursion uses both $j=|J|$ and $q=|J\setminus N[X_L^0]|$, where $X_L^0$ is the neutral auxiliary class of the ordinary target gadget on the left. Its neutral class in the ordinary Gao product consists of products with an even number of one-sided class choices. This follows by induction since combining equal parity bits gives a neutral class; swapping orientation preserves the union of one-sided classes~\cite{gao,tandon}. In a transformed source factor let $(a_i,b_i,c_i,d_i)$ count words hitting neither target neighborhood, the neutral one only, the one-sided one only, or both, respectively. The rectangle contributes
+\begin{equation}
+\prod_i(a_i+b_i+c_i+d_i)-\prod_i(b_i+c_i+d_i)
+  +\tfrac12\bigl(\prod_i(b_i+c_i)-\prod_i(b_i-c_i)\bigr)
+\label{eq:q}
+\end{equation}
+to $q$. A choice hitting neither class at any one position cannot attain even parity. When every position has a hit, a double hit allows either parity. Otherwise all choices are singletons, and the last difference counts the odd-parity selections. Lemma~\ref{lem:packing} allows their contributions to be summed over the side book.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+Width $k$ & Rows & Changed rows & Changed factors & $\Delta j$ & $\Delta q$\\ \midrule
+4 & 59 & 11 & 17 & 0 & 1052672\\
+5 & 166 & 32 & 40 & 0 & 233790816\\
+6 & 493 & 78 & 100 & 0 & 77952680024\\
+7 & 1383 & 210 & 295 & 7842848832 & 22135590978160\\
+9 & 14189 & 1974 & 2967 & 5874448880649216 & 2640955340799383936\\ \bottomrule
+\end{tabular}
+\caption{Final side books relative to Inan's 700-coordinate construction. Width counts five-coordinate blocks. The smallest three widths gain outside-neighborhood words at fixed cardinality.}\label{tab:side}
+\end{table}
+
+\paragraph{The neutral book and upper product.}
+The upper tree combines inputs of lengths $40,80,55$ by the BPZ rule $S_{3b}$ and applies the terminal code $K_{4a}$ to four copies of its output. In the first input only, change the neutral book in the innermost pattern named \rowname{P15A8}. Its ordinary left gadget is $\mathrm{Gao}(G_{10}^{A},G_5)$. Use the auxiliary set of a heterogeneous sibling built on the same ordered inputs. Retain the neutral book of $G_{10}^{A}$ and use Inan's ten-coordinate $\jj$ on both sides of that sibling; Inan uses $\jj$ on one side and $X_{10}$ on the other. For $\jj$ the certified pair is $(134753,27512)$. Tandon's product preserves the ordinary main set, private pairs and transversals for the same inputs~\cite[Theorem~1]{tandon}. Direct classification of the sibling's auxiliary set against these transversals gives class sizes $(35276338,5977571,8179834)$ and zero words in the forbidden intersection. Its $49,433,743$ words thus furnish an admissible neutral book.
+
+\begin{proof}[Proof of Theorem~\ref{thm:capacity}]
+The witness lists the row and position of each factor replacement and the five-coordinate points defining the replacements. The separation test of Lemma~\ref{lem:packing} and the count in~\eqref{eq:q} certify the five pairs in Table~\ref{tab:side} after addition to Inan's parameters. Insert them at every corresponding width and use the neutral book just described. Tandon's heterogeneous product and the two BPZ rules give an independent set in dimension $4(40+80+55)=700$. Their terminal sum is the integer $M$ in Appendix~\ref{app:integer}. With $z=3258840600867091819$, direct integer arithmetic gives
+\[
+ z^{700}<10^{12600}M<(z+1)^{700},\qquad M>M_{\rm Inan}.
+\]
+The appendix specifies the arithmetic and Section~\ref{sec:verify} describes the finite geometric checks.
+\end{proof}
+
+\paragraph{Which modifications contribute?}
+The first two modifications can be applied independently. They are followed by paired edits in widths $4,5,6$ and a final two-row exchange at width four. Table~\ref{tab:stages} gives exact root floors, with all unmentioned parameters held at their values for the indicated stage. The fourth row is the earlier public rectangle certificate~\cite{prior}; the fifth row is the starting code for the finite optimization below.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lr@{}}\toprule
+Construction & $700$th root, truncated to 18 places\\ \midrule
+Inan's deposited code & $3.258840587664197635$\\
+Neutral substitution alone & $3.258840593678286818$\\
+Initial rectangle packing alone & $3.258840593973292031$\\
+Initial packing and neutral substitution & $3.258840599986701525$\\
+Preceding row plus three paired edits & $3.258840600508794624$\\
+Preceding row plus the two-row exchange & $3.258840600867091819$\\ \bottomrule
+\end{tabular}
+\caption{Attribution of the same-length improvement. The two middle single-modification rows each use Inan's code as their reference.}\label{tab:stages}
+\end{table}
+
+\section{When can one rectangle be edited a factor at a time?}\label{sec:schedule}
+We first fix the other rectangles and specify an old and a new factor in each position of the moving rectangle. Both endpoint codes are legal. A \emph{direct schedule} switches each differing position exactly once. Legality is tested after each batch, and the cost of a schedule is its largest batch size. Section~\ref{sec:barrier} will also allow additional intermediate factors and two moving rows.
+
+Let $D$ be the set of differing positions. For a stationary rectangle $v$ let $O_v$ and $N_v$ be the positions separating $v$ at the old and new endpoints. If these sets intersect, a separator survives every direct schedule. All remaining constraints have disjoint nonempty $O_v,N_v\subseteq D$. With $S\subseteq D$ already switched, the exact legality condition is
+\begin{equation}
+  O_v\setminus S\ne\varnothing \quad\lor\quad N_v\cap S\ne\varnothing
+  \qquad\text{for every remaining }v .\label{eq:prefix}
+\end{equation}
+This is Lemma~\ref{lem:packing} applied to the current row. With one old and one new separator, the new separator must be acquired by the time the old one is lost.
+
+\begin{theorem}[Minimum direct batch size]\label{thm:scc}
+Suppose $D\ne\varnothing$. For each remaining $v$, choose $n_v\in N_v$ and $o_v\in O_v$. Draw $n_v\to o_v$ in a directed graph with vertex set $D$. The minimum, over all such choices, of the size of the largest strongly connected component equals the least possible schedule cost.
+\end{theorem}
+\begin{proof}
+Let $t_i$ be the batch in which position $i$ switches. A constraint holds at every prefix exactly when $\min_{i\in N_v}t_i\le\max_{i\in O_v}t_i$. Otherwise the prefix after the last old separator disappears has no new separator. Given a legal schedule, choose an earliest new separator and a latest old one. On each chosen arc the batch index is nondecreasing, so all vertices of a strongly connected component switch together. Conversely, fix any choice of arcs and process its strongly connected components in a topological order, one component per batch. Their inequalities imply every prefix condition. Isolated positions can be processed as singletons.
+\end{proof}
+An additional restriction that forbids $P\subseteq S$ together with $Q\cap S=\varnothing$ has the same form, with $O=P$ and $N=Q$. A whole forbidden state $U$ can be expressed by $P=U$, $Q=D\setminus U$ when both endpoints are admissible. This description may require exponentially many constraints. In the application below a single additional implication suffices to keep the terminal score above a specified floor. A nondecreasing path obeys its starting-score floor; the converse will require an explicit path.
+
+\section{A sharp editing barrier on the winning tree}\label{sec:barrier}
+To specify the starting code, take the initial packing and neutral substitution in Table~\ref{tab:stages}. Write $N'$ for the first additional factor in the deposited width-four list. At source rows $NNVN$, $NNNNV$ and $NVVVNN$ (widths $4,5,6$), switch the first factor from $N$ to $N'$ and the factor in position $3,5,2$, respectively, from $V$ to $H$. Earlier changes elsewhere in each row are retained. The three side sizes stay fixed. Their outside counts increase by $169744$, $34967264$ and $19248640$. All counts and optimality comparisons in this section start at this paired-edit code unless otherwise specified.
+
+\subsection{Exhausting one and two replacements}
+The width-four side book has 59 rows. We allow each new row to be any of the $14^4=38{,}416$ factor tuples. For a candidate $w$, let $B(w)$ consist of the old rows that fail to separate from $w$. If $E$ is the set of deleted rows, a replacement family is feasible exactly when $B(w)\subseteq E$ for each addition and the additions separate pairwise. Exactly 450 candidate tuples have one blocker, 2,205 have two, and none have zero. For each $E$ of size one or two the enumerator evaluates every feasible unordered set of equally many additions. A deleted tuple is excluded from the additions so that a change is counted at its true removal size.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Removed rows & Feasible replacements & Strict gains & Maximizers & $\Delta q$ at maximum\\ \midrule
+1 & 391 & 1 & 1 & 448\\
+2 & 366867 & 70 & 1 & 175136\\ \bottomrule
+\end{tabular}
+\caption{Enumeration relative to the paired-edit code. Scores are exact terminal cardinalities. The units counted are unordered families of factor tuples.}\label{tab:opt}
+\end{table}
+Both maximizers preserve $j$. Uniqueness in Table~\ref{tab:opt} concerns the indicated finite library, fixed upper tree, and removal budget. It follows by the blocker criterion and integer evaluation of all its survivors. The winning deleted rows have source labels \rowname{NNNV} and \rowname{VVNV}. We now fix the other 57 rows and allow any intermediate choice of the two editable rows. A step between unordered pairs costs the lesser total Hamming distance over their two matchings. This permits a change of roles between consecutive choices.
+
+\subsection{Why three factors must move together}\label{sec:bridge}
+Eleven candidate rectangles avoid all 57 fixed rows. Table~\ref{tab:eleven} names them $A$ through $K$. In this subsection an italic letter denotes an entire width-four rectangle; tuple entries are indices of five-coordinate factors, with the ordering specified in Appendix~\ref{app:integer}. A legal state has one large row and one small row. The initial state is $DI$ and the optimum is $KH$.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}llr@{\qquad}llr@{}}\toprule
+Large row & Factor tuple & Offset in $q$ & Small row & Factor tuple & Offset in $q$\\ \midrule
+$A$ & $(1,1,1,4)$ & $-169744$ & $F$ & $(4,6,1,6)$ & 0\\
+$B$ & $(1,1,1,5)$ & $-169744$ & $G$ & $(5,6,1,6)$ & 0\\
+$C$ & $(1,1,1,6)$ & $-169744$ & $H$ & $(5,6,7,6)$ & 448\\
+$D$ & $(1,1,7,6)$ & 0 & $I$ & $(6,6,1,6)$ & 0\\
+$E$ & $(1,7,1,5)$ & 0 &&&\\
+$J$ & $(7,1,1,5)$ & 0 &&&\\
+$K$ & $(7,7,1,5)$ & 174688 &&&\\ \bottomrule
+\end{tabular}
+\caption{Every large row has cardinality $267089984$, every small row $164864$. Offsets are measured from $D$ or $I$ within the respective role. The only incompatible large--small pairs are $KF$ and $KI$.}\label{tab:eleven}
+\end{table}
+The table has a direct geometric check. For each tuple intersect its four coordinate conflict masks against the fixed rows. Retain a tuple when the intersection is empty, and apply~\eqref{eq:q} to each survivor. Checking separation among the eleven tuples gives $7\cdot4-2=26$ feasible states. Each has the same $j$. The six offsets attained relative to the initial $q_0=5420089920$ are
+\[
+-169744,\quad -169296,\quad 0,\quad 448,\quad 174688,\quad 175136 .
+\]
+Five adjacent integer comparisons using the terminal recursion show that terminal cardinality strictly increases in this order. This property is needed only at these six values.
+
+For the move $D\to E$, hold $I$ fixed. Let $x_i$ indicate that factor $i$ has switched. For the stationary rows labelled \rowname{NVNA}, \rowname{NNVD}, \rowname{NVVV}, respectively, the sole old and new separator positions are $(2,4)$, $(4,3)$, $(2,3)$. Each other stationary rectangle retains a separator. Hence~\eqref{eq:prefix} gives
+\[
+x_2\Rightarrow x_4,\qquad x_4\Rightarrow x_3,\qquad x_2\Rightarrow x_3 .
+\]
+The geometrically legal partial tuples are $D,C,B,E$, in forward order. Holding the terminal score at least at its initial value excludes $C,B$. On the legal prefixes this adds precisely $x_3\Rightarrow x_2$. The resulting cycle has all three changing positions in a single strongly connected component. By Theorem~\ref{thm:scc} the direct move needs a batch of three. Its score is unchanged. The next theorem shows why moving the other row or using an intermediate factor cannot bypass the threshold.
+
+\begin{theorem}[Sharp two-row barrier]\label{thm:barrier}
+In the subproblem of Table~\ref{tab:eleven}, the least maximum batch size on any route from $DI$ to $KH$ of nondecreasing terminal cardinality is three. With batch cap one or two, the minimum over all routes of the largest deficit $q_0-q$ encountered is $169296$.
+\end{theorem}
+\begin{proof}
+Consider the first step at which the large row ceases to be $D$. A direct switch to $E,J,K$ costs at least $3,3,4$, respectively, under role-preserving matching. A matching that swaps the roles costs at least four because every large row differs from every small row in both of its first two positions. With batch cap two, the first exit from $D$ must therefore use $A$, $B$ or $C$, regardless of the small row or of any earlier detour. Its offset is $-169744$. The small row contributes at most $448$, so
+\[
+  q-q_0\le -169744+448=-169296 .
+\]
+By the terminal ordering this state scores strictly below the starting code. The single-edit route $DI,DG,DH,CH,BH,EH,KH$ attains this bound, with its minimum at $CH$ and $BH$. Finally $DI,EI,KH$ has offsets $0,0,175136$. The first step changes three factors of the large row, and the second changes one factor of the large row and two of the small row. These paths prove both upper bounds.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begingroup\setlength{\unitlength}{1pt}\scriptsize
+\begin{picture}(355,125)
+\put(6,116){\makebox(0,0)[l]{Outside count $q-q_0$}}
+\linethickness{0.3pt}\color[gray]{0.78}
+\put(61,102){\line(1,0){260}}\put(61,60){\line(1,0){260}}\put(61,19.4){\line(1,0){260}}
+\color{black}\put(55,102){\makebox(0,0)[r]{$175136$}}\put(55,60){\makebox(0,0)[r]{$0$}}
+\put(55,19.4){\makebox(0,0)[r]{$-169296$}}
+\linethickness{0.7pt}
+\qbezier(64,60)(85,60)(106,60)\qbezier(106,60)(127,60.05)(148,60.11)
+\qbezier(148,60.11)(169,39.75)(190,19.4)\qbezier(190,19.4)(211,19.4)(232,19.4)
+\qbezier(232,19.4)(253,39.75)(274,60.11)\qbezier(274,60.11)(295,81.05)(316,102)
+\put(64,60){\circle*{3}}\put(106,60){\circle*{3}}\put(148,60.11){\circle*{3}}
+\put(190,19.4){\circle*{3}}\put(232,19.4){\circle*{3}}\put(274,60.11){\circle*{3}}\put(316,102){\circle*{3}}
+\color[rgb]{0.04,0.35,0.49}\linethickness{1.1pt}
+\qbezier[40](64,60)(127,60)(190,60)\qbezier[46](190,60)(253,81)(316,102)
+\put(61.5,57.5){\framebox(5,5){}}\put(187.5,57.5){\framebox(5,5){}}\put(313.5,99.5){\framebox(5,5){}}
+\color{black}
+\put(64,69){\makebox(0,0){$DI$}}\put(190,69){\makebox(0,0){$EI$}}\put(329,103){\makebox(0,0){$KH$}}
+\put(190,28){\makebox(0,0){$CH$}}\put(232,28){\makebox(0,0){$BH$}}
+\multiput(64,11)(42,0){7}{\line(0,1){3}}
+\put(64,6){\makebox(0,0){0}}\put(106,6){\makebox(0,0){1}}\put(148,6){\makebox(0,0){2}}\put(190,6){\makebox(0,0){3}}\put(232,6){\makebox(0,0){4}}\put(274,6){\makebox(0,0){5}}\put(316,6){\makebox(0,0){6}}
+\end{picture}
+\endgroup
+\caption{Outside count against cumulative factor changes along the two realizing routes. Dots are the single-edit states. Open squares are the endpoints of three-factor batches; dotted segments connect consecutive endpoints. Both routes use six factor changes in total.}\label{fig:paths}
+\end{figure}
+Breadth-first search independently gives shortest lengths six under a single-edit cap with losses, and two under a three-edit cap with nondecreasing score. Figure~\ref{fig:paths} shows how the same edit budget can produce different intermediate codes. The deficit is measured in outside-neighborhood words of the width-four book. The terminal cardinality is a separate, exactly evaluated function of that count.
+
+\section{Complexity of direct editing in the seven-cycle}\label{sec:complex}
+The three-position cycle above arises inside a fixed numerical witness. How large can a forced batch be as the number of editable positions varies? The geometry of $C_7$ can encode a family of directed dependencies of arbitrary size.
+
+\begin{lemma}[Realization of mixed clauses]\label{lem:encoding}
+A conjunction of $m\ge1$ nontautological Boolean clauses on $d$ variables, each containing both signs, can be realized as the legality predicate of a moving singleton word in $C_7^{\boxtimes(d+\lceil\log_2m\rceil)}$. The other words are fixed and pairwise separated. Only the first $d$ coordinates change.
+\end{lemma}
+\begin{proof}
+Use old symbol 0 and new symbol 2 in each editable coordinate. For a clause create one fixed word. Its symbol is 2 at a negative literal, 0 at a positive literal, and 1 at an absent variable. Such a coordinate separates exactly when the corresponding literal is true. Append a distinct binary identifier to each fixed word, writing tag bits as 1 and 6. These two symbols are separated in $C_7$; the moving word has tag symbol 0, confusable with both. Thus the fixed words separate from each other, and the moving word separates from each exactly when its clause is satisfied. Both constant assignments satisfy all the clauses.
+\end{proof}
+\begin{corollary}
+For every $d\ge2$ there is an endpoint instance with $d$ editable positions in which every legal direct schedule needs a batch of size $d$. The target code can have strictly greater cardinality.
+\end{corollary}
+\begin{proof}
+Use the cyclic clauses $x_i\Rightarrow x_{i+1}$ (indices modulo $d$). A nonempty true set must contain the entire cycle. To make the target larger, replace one final singleton $\{2\}$ by the independent factor $\{2,4\}$. Its separation status against symbols 0, 1 and 2 is unchanged. Only the two endpoints remain legal, and the moving rectangle has two words at the target.
+\end{proof}
+
+\begin{theorem}[Direct single-edit scheduling]\label{thm:hard}
+Given legal endpoint words and a list of fixed pairwise separated words in a strong power of $C_7$, deciding whether a direct schedule of legal single-coordinate edits exists is NP-complete. Hardness holds with at most three literal positions per fixed word, in addition to its tag.
+\end{theorem}
+\begin{proof}
+A permutation of the differing positions is a polynomial-size witness; check the words after each prefix against the fixed list. Reduce from Opatrny's Betweenness problem~\cite{opatrny}. For a triple $(a,b,c)$ requiring $b$ to be between $a$ and $c$, impose
+\[
+(\neg x_b\lor x_a\lor x_c)\quad\land\quad(\neg x_a\lor\neg x_c\lor x_b).
+\]
+At every prefix the first clause prevents $b$ from being first among the three to switch, and the second prevents it from being last. Thus a legal permutation satisfies exactly the required ordering constraints. Lemma~\ref{lem:encoding} implements the two clauses per triple with polynomially many symbols. An empty triple list is a trivial yes-instance.
+\end{proof}
+M\"ohring, Skutella and Stork study scheduling with alternative predecessors~\cite{moehring}. Mouawad et al. classify shortest flip paths for classes of Boolean formulas~\cite{mouawad}. Here the extra step realizes the relevant constraints using pairwise separated stationary words in a fixed seven-symbol confusability graph. The decision problem fixes the endpoint words and permits each changed coordinate to switch once. Its complexity concerns those schedules.
+
+\section{Verification and scope}\label{sec:verify}
+The standard-library Python verifier reconstructs the final rectangles from the sparse witness, checks separation and computes Table~\ref{tab:side} and all six root floors in Table~\ref{tab:stages}. A second implementation starts from Inan's pinned independent checker, rebuilds the inherited ten- and fifteen-coordinate data, classifies the modified neutral book against its transversals, and checks the final rectangles by blocked matrix operations. Its four-state parity recursion and upstream terminal implementation recover the same $M$.
+
+The Lean~4.8.0 project checks the base sets, all five final rectangular codes and their counts, upper label separation, the terminal integer, and the strict root interval. The \texttt{Barrier} module checks the eleven rows from the 57 fixed ones, verifies the terminal ordering, and proves by induction on finite routes that a nondecreasing two-factor path cannot reach the winner. It also checks both realizing paths. Large finite computations use \texttt{native\_decide}; the strict comparison with Inan's integer uses kernel reduction. The capacity interpretation uses the cited product theorems. The general component theorem and the complexity reduction are given as mathematical proofs; Lean verifies the constituent clause encoding and the three-element order condition. The one- and two-row optimality counts and the shortest path lengths are exhaustive Python computations.
+
+The finite barrier has an immediate implication for search. A procedure restricted to single or double edits and accepting only nondecreasing terminal scores cannot reach the optimum from $DI$, even if its candidate scores are exact. The conclusion is specific to the frozen rows and library. The results establish existence at length 700 and optimality in the stated two-row neighborhood. Determining $\alpha(C_7^{\boxtimes700})$ or $\SevenCapacity$ remains open.
+
+\paragraph{AI assistance.}
+OpenAI Codex assisted with the construction search, verifier implementations, proof development, and drafting of this manuscript. The supplement contains the finite inputs, executable checks and their audit output.
+
+\appendix
+\section{Evaluating the terminal integer}\label{app:integer}
+A gadget profile $p=(a,t,s,o,h,v)$ records the main code size $a$, the number of selected private pairs $t$, and the auxiliary size $s$. The two transversals of the private pairs partition the auxiliary words into the three classes of sizes $o,h,v$ that meet neither closed neighborhood, only the horizontal neighborhood, or only the vertical one. Thus $s=o+h+v$. The base profile is $(367,8,367,322,26,19)$. Its seven-label size vector is $\Phi(p)=(a-t,o,v,h,t,t,t)$ in the order $B,N,A,D,O,H,V$. The factor library indexes these seven families by $0,\ldots,6$ and appends distinct additional sets from the initial witness in increasing width and stored list order.
+
+Let $p$ be the left profile and $(A,T,S,O,H,V)$ the right one. For the neutral book let $(j_0,o_0,h_0,v_0)$ give its size and the three classes against the left transversals. For the two side books use $(j_H,q_H),(j_V,q_V)$. The heterogeneous product~\cite[Theorem~1]{tandon} computes
+\[
+\begin{aligned}
+a'&=(a-t)(A-T)+tS+sT, &t'&=tO+oT,\\
+s'&=j_0O+j_HH+j_VV, &o'&=o_0O+q_HH+q_VV,\\
+h'&=h_0O+(j_V-q_V)V, &v'&=v_0O+(j_H-q_H)H .
+\end{aligned}
+\]
+For the three upper inputs let $v_i=\Phi(p_i)$. If $W_a$ is the $S_{3b}$ list for label $a$, and $K_{4a}$ the terminal word list, the last two steps are
+\[
+ b_a=\sum_{u\in W_a}\prod_{i=1}^3(v_i)_{u_i},
+ \qquad M=\sum_{w\in K_{4a}}\prod_{i=1}^4 b_{w_i}.
+\]
+The supplement gives every ordered input and word list. The following decimal strings concatenate to the final $M$.
+{\small\begin{verbatim}
+139374360336863805019712008287128000964549948852051651774424511820926250
+075926376623771765035858004814379076027994435557460935442534714746447868
+839802215489673962732723574566910250357021478125508260797126434162460063
+100467369765830623020165584235109931459048480638000941199410972876456625
+946665791716529715083245501337027118459218656344447817997485001431830081
+\end{verbatim}}
+From the supplement root, \texttt{python3 -B verify\_final.py} reproduces the construction tables and integer. Run \texttt{python3 -B bridge.py} for the separator and loss calculation, or \texttt{python3 -B width4.py baseline} for the full neighborhood enumeration. From \texttt{lean/}, \texttt{lake build} and \texttt{lake env lean Audit.lean} compile the certificate and print its logical dependencies. The accompanying README gives the separate NumPy replay command.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{shannon} C. E. Shannon. The zero error capacity of a noisy channel. \emph{IRE Trans. Inform. Theory} 2 (1956), 8--19. \href{https://doi.org/10.1109/TIT.1956.1056798}{DOI}.
+\bibitem{lovasz} L. Lov\'asz. On the Shannon capacity of a graph. \emph{IEEE Trans. Inform. Theory} 25 (1979), 1--7. \href{https://doi.org/10.1109/TIT.1979.1055985}{DOI}.
+\bibitem{ps} S. C. Polak and A. Schrijver. New lower bound on the Shannon capacity of $C_7$ from circular graphs. \emph{Inform. Process. Lett.} 143 (2019), 37--40. \href{https://doi.org/10.1016/j.ipl.2018.11.006}{DOI}.
+\bibitem{itty} N. Itty, C. D. Rosin, C. Carstensen and D. Reichman. Improved lower bounds for the Shannon capacity of odd cycles (2026). \href{https://arxiv.org/abs/2607.21517}{arXiv:2607.21517}.
+\bibitem{gao} Y. Gao. A recursive construction improving the lower bound on the Shannon capacity of $C_7$ (2026). \href{https://arxiv.org/abs/2607.27869}{arXiv:2607.27869}.
+\bibitem{bpz} P. Buys, S. Polak and J. Zuiddam. Lean-verified lower bounds for the Shannon capacity of odd cycles (2026). \href{https://arxiv.org/abs/2607.29681}{arXiv:2607.29681}.
+\bibitem{tandon} R. Tandon. Strengthening recursive constructions for zero-error Shannon capacity (2026). \href{https://arxiv.org/html/2608.30273v1}{arXiv:2608.30273v1}.
+\bibitem{inan} E. Inan. Shannon capacity of $C_7$ and $C_{13}$: certificates for new lower bounds (2026). \href{https://doi.org/10.5281/zenodo.24517880}{Zenodo dataset}. \href{https://github.com/emirhaninan/shannon-capacity-c7/tree/a710d89afaf32cf1dd85c3b0c7cff556f1f49afb}{Code and data, revision a710d89afaf3}. \href{https://github.com/teorth/optimizationproblems/pull/398}{Public submission}.
+\bibitem{roehrig} A. R\"ohrig. A dimension-680 lower bound for the Shannon capacity of the 7-cycle (2026). \href{https://github.com/AndreRoehrig/optimization-constants-certificates/blob/812a0aa62e5ca32d6c3d09efa98045dca0bc6489/notes/c9.md}{Certificate note}.
+\bibitem{prior} \emph{Seven-cycle Shannon capacity certificates}. Initial rectangle packing at length 700 and rebracketing at length 680 (2026). \href{https://github.com/k4its1t/c7-shannon-capacity-certificates/tree/830dec22e08cd0f3b3fb7469d13defb0e5ccf603}{Manuscripts, witnesses and code, revision 830dec22e08c}.
+\bibitem{opatrny} J. Opatrny. Total ordering problem. \emph{SIAM J. Comput.} 8 (1979), 111--114. \href{https://doi.org/10.1137/0208008}{DOI}.
+\bibitem{moehring} R. H. M\"ohring, M. Skutella and F. Stork. Scheduling with AND/OR precedence constraints. \emph{SIAM J. Comput.} 33 (2004). \href{https://doi.org/10.1137/S009753970037727X}{DOI}.
+\bibitem{mouawad} A. E. Mouawad, N. Nishimura, V. Pathak and V. Raman. Shortest reconfiguration paths in the solution space of Boolean formulas. \emph{SIAM J. Discrete Math.} 31 (2017). \href{https://doi.org/10.1137/16M1065288}{DOI}.
+\end{thebibliography}
+\end{document}

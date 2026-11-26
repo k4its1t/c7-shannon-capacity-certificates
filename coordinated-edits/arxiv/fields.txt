@@ -1,0 +1,20 @@
+Title
+Coordinated Edits of Rectangle Codes for the Shannon Capacity of the Seven-Cycle
+
+Abstract
+We construct a zero-error code in the 700th strong power of the seven-cycle whose cardinality has 700th root greater than $3.258840600867091819$. This strictly improves Inan's public code at the same block length. We keep the upper product rules fixed and change the five-coordinate factors of selected rectangles. One step in the construction admits an exact analysis. With 57 rectangles fixed and two free to vary over a fourteen-factor library, every route to the optimum that preserves or increases terminal cardinality must change at least three factors in one step. A two-step route attains this threshold. With at most two edits per step, the outside-neighborhood count must fall by at least $169,296$ below its starting value, and a six-step route attains the loss. We characterize the batch size for direct edits using strongly connected components and prove that deciding whether single edits suffice is NP-complete in the variable-width setting. The supplement supplies the explicit code, exact search and Lean 4 checks of the winning construction and its local obstruction.
+
+Primary category
+cs.IT
+
+Cross-list
+math.CO
+
+Comments
+9 pages, 1 figure. Python and Lean 4 verification code and construction data are included as ancillary files.
+
+Authors
+Enter the author names from main.tex in the same order.
+
+Journal reference and DOI
+Leave blank unless the manuscript has a publication reference.
