@@ -1,0 +1,17 @@
+'Inan700.base_checked' depends on axioms: [propext, Lean.ofReduceBool]
+'Inan700.local_geometry_and_counts' depends on axioms: [propext, Lean.ofReduceBool]
+'Inan700.top_separations' depends on axioms: [Lean.ofReduceBool]
+'Inan700.new_integer' depends on axioms: [Lean.ofReduceBool]
+'Inan700.stricter_than_previous' does not depend on any axioms
+'Inan700.strict_root_interval' depends on axioms: [Lean.ofReduceBool]
+'FourMove.state_counts' depends on axioms: [propext, Lean.ofReduceBool]
+'FourMove.exact_anchors' depends on axioms: [propext, Lean.ofReduceBool]
+'FourMove.maximum_and_uniqueness' depends on axioms: [propext, Lean.ofReduceBool]
+'FourMove.three_above_floor' depends on axioms: [propext, Lean.ofReduceBool]
+'FourMove.no_cap_three_above_floor' depends on axioms: [propext, Quot.sound, Lean.ofReduceBool]
+'Batch.models_union_closed' does not depend on any axioms
+'Batch.lift_walk' does not depend on any axioms
+'Batch.deadlock_contains' does not depend on any axioms
+'Batch.nonempty_set_cover' does not depend on any axioms
+'Coordination.encoding_correct' does not depend on any axioms
+'Coordination.fixed_rows_separate' does not depend on any axioms

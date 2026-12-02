@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use these certificates, please cite them as below."
+title: "Shannon capacity of C7 and C13: certificates for new lower bounds"
+type: dataset
+authors:
+  - family-names: Inan
+    given-names: Emirhan
+    affiliation: "Boğaziçi University"
+doi: 10.5281/zenodo.24517880
+license: CC-BY-4.0
+repository-code: "https://github.com/emirhaninan/shannon-capacity-c7"
+date-released: 2026-11-25
+keywords:
+  - Shannon capacity
+  - odd cycles
+  - combinatorics

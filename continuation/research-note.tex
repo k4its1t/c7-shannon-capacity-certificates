@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
+ pdftitle={A Higher Seven-Cycle Capacity Bound and a Sharp Four-Factor Obstruction}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\capSeven}{\Theta(C_7)}
+\newcommand{\tup}[1]{\ensuremath{(#1)}}
+\title{A Higher Seven-Cycle Capacity Bound\\and a Sharp Four-Factor Obstruction}
+\author{\vspace{-1.5em}}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We improve the 700-coordinate rectangle code for the Shannon capacity of the seven-cycle to
+\(\capSeven>3.258840604877847172\). The construction uses the same fourteen five-coordinate factors. In a width-five subproblem with 164 rows fixed, its exchange trajectory reaches a unique local optimum. From the selected start, a nondecreasing path to this optimum needs one batch of four factor changes. Every path with batches of at most three reaches or falls below an exact score floor, and a two-step path attains the floor. For direct editing with a unique old separator per active constraint, we prove an order-independent greedy reachability theorem and an exact deadlock formula for the minimum batch size. Deciding a given batch cap is NP-complete even with at most two new separator choices per constraint. A separate enumeration establishes radius-two local optimality of Inan's ten-coordinate side book for its size and outside count.
+\end{abstract}
+
+\section{The improved construction}
+
+In the confusability graph \(C_7\), two symbols are confusable when their difference modulo seven is \(0\) or \(\pm1\). Words in its \(d\)th strong power are confusable when they are confusable in every coordinate. An independent set of size \(M\) in \(C_7^{\boxtimes d}\) yields \(\capSeven\ge M^{1/d}\). The previous code of length 700 gives a strict lower endpoint of \(3.258840600867091819\)~\cite{previous}. Its original comparator is Inan's independent set in the same power~\cite{inan}.
+
+\begin{theorem}\label{thm:lower}
+There is an independent set in \(C_7^{\boxtimes700}\) of cardinality \(M\) with
+\[
+ 3.258840604877847172 < M^{1/700}<3.258840604877847173.
+\]
+Its cardinality strictly exceeds that of the preceding 700-coordinate rectangle certificate.
+\end{theorem}
+
+Each side book is a disjoint union of rectangles, whose factors are five-coordinate independent sets from the preceding fourteen-factor library. A coordinate separates a pair of rectangles when every word in one factor is nonconfusable with every word in the other. Checking that each pair has a separating coordinate verifies independence of the union. The common signed permutation and translation at a given five-coordinate block preserve this check.
+
+Write \(j\) for the side-book size and \(q\) for the number of its words outside the closed neighbourhood of the corresponding ordinary neutral class. That class consists of products with an even number of one-sided factor choices. For each transformed factor let \((a_i,b_i,c_i,d_i)\) count words hitting neither class, just the neutral class, just the one-sided union, or both. Then a rectangle contributes
+\[
+ q_{\mathrm{rect}} = \prod_i(a_i+b_i+c_i+d_i)-\prod_i(b_i+c_i+d_i)
+ +\frac{\prod_i(b_i+c_i)-\prod_i(b_i-c_i)}{2}.
+\]
+The first difference counts choices with a position that hits neither class. With every position hit, a double hit permits even parity. The remaining contribution counts odd parity among all-singleton hits.
+
+We first enumerate tuples blocked by at most two incumbent rows and screen legal replacements with an integer linear score. For larger books we also search replacements in up to two positions of one rectangle, preserving each factor's size. We rank proposals by the outside gain and keep a collection that separate pairwise.
+
+The last pass optimizes all positions of a single rectangle over factors of the same respective sizes. A partial assignment is infeasible if a fixed rectangle conflicts with every assigned factor and every allowed completion. Bit masks implement this test by intersecting the assigned conflicts with the intersections over all allowed factors at each remaining position. In this library every transformed factor word hits at least one target class. The objective is therefore \(\frac12(\prod_i(b_i+c_i)-\prod_i(b_i-c_i))\). Bounds on the remaining unsigned and signed products give a safe upper bound on the outside count. The final independent-set witness admits no single-rectangle increase in \(q\) with the size of every factor fixed, at any of the five widths. Table~\ref{tab:books} reports the net changes.
+% SIDE_TABLE
+\begin{table}[htbp]
+\centering
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Width & Rows & Replaced rows & $\Delta j$ & $\Delta q$ \\
+\midrule
+4 & 59 & 14 & 0 & 419368 \\
+5 & 166 & 27 & 0 & 176415464 \\
+6 & 493 & 58 & 0 & 60219957424 \\
+7 & 1383 & 56 & 0 & 6692334815248 \\
+9 & 14189 & 1932 & 0 & 1469989489302564086 \\
+\bottomrule
+\end{tabular}
+\caption{The final side books compared with the preceding 700-coordinate certificate. A replaced row is an incumbent rectangle absent from the new family. Width counts five-coordinate factors.}
+\label{tab:books}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+The sparse witness gives the factors of every rectangle. Applying the separation test and summing the parity counts gives Table~\ref{tab:books}. Insert the new side counts in Tandon's heterogeneous recursion~\cite{tandon}. The same upper tree combines lengths \(40,80,55\) by the Buys--Polak--Zuiddam rule \(S_{3b}\) and applies \(K_{4a}\) to four copies~\cite{bpz,previous}. The branch length is \(4(40+80+55)=700\). The appendix gives the resulting integer \(M\). For \(z=3258840604877847172\), integer exponentiation verifies
+\[
+ z^{700}< 10^{12600}M < (z+1)^{700},
+ \qquad M>M_{\mathrm{previous}}.
+\]
+\end{proof}
+
+The increase in the 700th root is approximately \(4.0108\times10^{-9}\). Each side-book size is fixed in this comparison. The gain comes from how those books interact with the neighbouring neutral class in the recursion.
+
+\section{Four simultaneous changes can be necessary}
+
+Take the width-five book of the preceding certificate after the first seven documented exchanges in the supplement. Fix the other four side books at their previous values. In the width-five book, fix 164 of the 166 rectangles. Write the remaining two as an unordered pair, with factor indices taken from the shared library. Let
+\[
+\begin{array}{lll}
+ p=\tup{0,2,1,3,5}, & r=\tup{7,6,7,6,6}, & S_0=\{p,r\},\\
+ p'=\tup{0,2,1,9,5}, & r'=\tup{1,5,1,6,6}, & S_1=\{p',r'\},\\
+ p''=\tup{0,2,1,13,5}, & r_*=\tup{1,6,7,6,6}, & S_*=\{p,r_*\}.
+\end{array}
+\]
+At each step either rectangle can change to any tuple over the library. The edit cost is the smaller sum of the two Hamming distances over the two possible matchings. Write \(F(S)\) for the final 700-coordinate cardinality computed with state \(S\).
+
+\begin{theorem}\label{thm:four}
+In this window there are 585 legal unordered states. The target \(S_1\) uniquely maximizes \(F\). The minimum possible largest batch along a path from \(S_0\) to \(S_1\) with nondecreasing \(F\) is four. Among paths with batches of at most three, the greatest attainable minimum of \(F\) along the path is \(F(S_*)\).
+\end{theorem}
+
+\begin{proof}
+For each of the \(14^5\) tuples, intersect the five coordinate conflict masks against the fixed rows. It can enter the window exactly when the intersection is empty. This gives 55 candidate rectangles. Of their unordered pairs, 585 separate from each other. We evaluate \(F\) at all 585 states using exact integers. The three states strictly above \(F(S_*)\) are
+\[
+ S_0,\qquad \{p'',r'\},\qquad S_1.
+\]
+Their scores are in increasing order. Each alternative is at distance four from \(S_0\). Therefore the first nontrivial step of a cap-three path reaches or falls below \(F(S_*)\). Since \(F(S_*)<F(S_0)<F(S_1)\), such a path cannot be nondecreasing. The direct exchange has cost four. The path \(S_0,S_*,S_1\) has costs one and three, and its minimum is exactly \(F(S_*)\).
+\end{proof}
+
+The three anchor states \(S_0,S_*,S_1\) have the same side-book size. Their outside counts relative to \(q(S_0)=2170204894135\) are \(0,-93440,3827152\). Other states in the window can have different side-book sizes. The lower bound on the necessary loss is thus stated for the terminal score, and \(93440\) is the outside-count deficit at a path attaining the bound. The earlier three-factor obstruction fixes a different set of rectangles~\cite{previous}.
+
+\section{When greedy batch editing works}
+
+For one moving rectangle and fixed endpoint factors, let \(D\) be its changed positions. During direct editing a state \(S\subseteq D\) lists the positions already switched. Each stationary row imposes the following condition, where \(O\) and \(P\) are its old and new separating positions:
+\[
+ (O\setminus S\ne\varnothing)\ \lor\ (P\cap S\ne\varnothing).
+\]
+A constraint with \(O\cap P\ne\varnothing\) persists without intervention. For every remaining constraint, suppose the old separator is unique. Such a constraint has the form
+\[
+ i\in S \quad\Longrightarrow\quad P\cap S\ne\varnothing.
+\]
+In Boolean notation these are dual-Horn clauses with one negative literal. Their satisfying sets are closed under union. Indeed, if \(i\) is in the union, at least one operand already provides its required witness in \(P\).
+
+\begin{theorem}[Greedy closure and deadlocks]\label{thm:closure}
+Let \(D\ne\varnothing\) be finite and let \(\mathcal F\subseteq 2^D\) be union-closed with \(\varnothing,D\in\mathcal F\). For a positive cap \(b\), begin at \(\varnothing\) and repeatedly add any nonempty batch of at most \(b\) positions that leaves the state in \(\mathcal F\). Every such run ends at the same largest reachable state. Allowing reversals, with at most \(b\) positions changed per step, leaves this maximum unchanged. The least cap that reaches \(D\) equals
+\[
+ \max_{S\in\mathcal F,\ S\ne D}
+ \ \min_{T\in\mathcal F,\ S\subsetneq T}\,|T\setminus S|.
+\]
+\end{theorem}
+
+\begin{proof}
+Let \(S\in\mathcal F\), and consider any cap-\(b\) path \(U_0,\ldots,U_\ell\) with \(U_0\subseteq S\), even one with reversals. Its prefix unions with \(S\) stay in \(\mathcal F\). At step \(j\) a newly added element belongs to \(U_j\setminus U_{j-1}\), so at most \(b\) elements are added. This yields a nondecreasing inclusion path starting at \(S\) and ending at a superset of \(U_\ell\). When \(S\) is a greedy terminal state, it admits no nonempty legal addition of size at most \(b\). It must therefore contain every state reachable from \(\varnothing\). The terminal state itself is reachable, which proves uniqueness. The same argument applies to any feasible deadlock, including an unreachable one. The full state is reachable exactly when there is no proper feasible deadlock at the given cap. This is the displayed formula.
+\end{proof}
+
+For clauses with at most \(r\) choices in \(P\), a feasible augmentation containing a specified fresh position can be found by bounded branching. Start with that position. Whenever a triggered clause lacks a witness, branch on the at most \(r\) possible witnesses and stop when the budget is exceeded. Any feasible completion must choose one of those witnesses. Trying each fresh position at each greedy stage gives a running time bounded by \(O(|D|^2(r+1)^b (L+1))\), where \(L\) is the total literal count. Thus the problem is fixed-parameter tractable in \((b,r)\).
+
+\begin{proposition}\label{thm:cover}
+For direct editing with unique old separators, deciding whether a cap \(b\) suffices is NP-complete even with at most two new separator choices per constraint. With an unbounded number of choices it is W[2]-hard in \(b\). Both statements hold for stationary singleton words in strong powers of \(C_7\).
+\end{proposition}
+
+\begin{proof}
+For a family of nonempty edges \(E\) on vertices \(V\), use a variable for each \(v\in V\) and a root variable \(r_0\). Impose \(v\Rightarrow r_0\) for each vertex and \(r_0\Rightarrow\bigvee_{v\in e}v\) for every \(e\in E\). In every nonempty feasible state, the root is present and the other chosen variables hit all edges. Conversely, the root and any hitting set can form the first batch, after which all other variables can enter singly. The optimum is one plus the minimum hitting-set size. Edges of size two give Vertex Cover~\cite{karp}. Taking the edges to be closed neighbourhoods of vertices gives Dominating Set, which is W[2]-complete in the size of the dominating set~\cite{downey}. A partition of the changed coordinates into batches is a polynomial-size witness.
+
+For the geometric realization, use moving symbols 0 and 2 for an unswitched and a switched coordinate. Encode the unique negative literal of each clause by a fixed 2, each positive literal by fixed 0, and each absent variable by fixed 1. The moving word separates from the fixed word exactly when a literal is true. Give every fixed word a distinct binary tag using symbols 1 and 6, and use tag symbol 0 in the moving word. The tags separate the fixed words from each other and leave their clauses unchanged. This produces independent endpoint codes in a polynomial number of coordinates.
+\end{proof}
+
+The proof of Theorem~\ref{thm:closure} applies to legality, and to an additional score floor when the states above that floor still form a union-closed family. The width-five theorem uses an exact score cut in a two-row window. For single-coordinate flips, Gopalan et al.\ show that every component of a Horn solution graph has a minimum state~\cite{gopalan}. Complementing bits gives the dual-Horn maximum. Theorem~\ref{thm:closure} allows an arbitrary batch cap and applies to any finite union-closed family with the two specified endpoints. The AND/OR precedence problem studied by M\"ohring, Skutella and Stork treats sequential availability and completion times~\cite{andor}. Here the largest simultaneous batch is the objective and cycles can be resolved by taking a batch.
+
+\section{The ten-coordinate side book}
+
+\begin{proposition}\label{thm:jplus}
+Let \(J^+\) be Inan's pinned ten-coordinate side book, with \((j,q)=(134753,27512)\). Among independent sets obtained from \(J^+\) by deleting at most two words and inserting any number of words, no set has a lexicographically larger \((j,q)\).
+\end{proposition}
+
+\begin{proof}
+The seven product terms of the transformed ordinary main book factor the closed-neighbourhood counting matrix into a sum of seven outer products. Each of Inan's 272 exchanges subtracts one product of two neighbourhood indicators and adds another. Evaluating this integer sum for all \(7^{10}=282475249\) words gives zero uncovered words and gives 5,134 and 144,347 outsiders with exactly one and two blockers respectively. The blocker sets are recovered by rechecking the corresponding closed neighbourhoods. Any eligible addition must have its entire blocker set removed.
+
+For each singleton blocker, the enumeration finds no separated pair of additions and no replacement that increases \(q\). For each pair of blockers with a candidate hitting both, the enumeration checks every feasible pair and triple that includes such a candidate. There is no triple and no pair with increased \(q\). If every candidate hits only one of two removed words, a feasible triple would give two mutually separated candidates for one singleton blocker. For two additions, the singleton tests likewise preclude a gain. These cases cover every possible lexicographic improvement.
+\end{proof}
+
+\section{Verification and scope}
+
+The supplement includes the exact side books, the fixed 164-row window, and Python and Lean 4.8.0 checks. The Python verifier reconstructs both 700-coordinate witnesses and checks the terminal comparison. A second replay rebuilds the final counts using the pinned upstream geometry code and a separate four-state calculation. Lean verifies the five side books, upper label separation, terminal integer, root enclosure, and the width-five score cut and paths. The generic union-closure and path-lifting lemmas are proved in Lean without native enumeration. The general complexity reductions are proved above. The ten-coordinate radius-two result is checked with Python and NumPy. The interpretation as a Shannon-capacity bound uses the cited product theorems.
+
+\paragraph{AI assistance.}
+OpenAI Codex assisted with construction search, the Python and Lean implementations, proof development and drafting.
+
+\appendix
+\section{Final cardinality}
+
+The lines below concatenate to the exact \(M\) in Theorem~\ref{thm:lower}.
+\begin{verbatim}
+139374480409533652217399674820401362924011185805109375140708681899849689
+580943490812227614380624327529006039782452032928742508291916105571753966
+595991310066626182416103729170274606027870951921222635734860919267961892
+688917594246594816792828013991405856302428318625171656008425380151064109
+159827660522632841946758593548991952006340956400283156212575564591194689
+\end{verbatim}
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{previous} \emph{Coordinated Edits of Rectangle Codes for the Shannon Capacity of the Seven-Cycle} (2026).
+\href{https://github.com/k4its1t/c7-shannon-capacity-certificates/tree/3f675ffc63f3d9f6189dbca61c8e7cc9d8c0002a/coordinated-edits}{Paper, witness and source code}.
+\bibitem{inan} E. Inan. \emph{Shannon capacity of C7 and C13: certificates for new lower bounds} (2026).
+\href{https://doi.org/10.5281/zenodo.24517880}{Zenodo dataset}.
+\bibitem{tandon} R. Tandon. Strengthening recursive constructions for zero-error Shannon capacity (2026).
+\href{https://arxiv.org/abs/2608.30273}{arXiv:2608.30273}.
+\bibitem{bpz} P. Buys, S. Polak and J. Zuiddam. Lean-verified lower bounds for the Shannon capacity of odd cycles (2026).
+\href{https://arxiv.org/abs/2607.29681}{arXiv:2607.29681}.
+\bibitem{karp} R. M. Karp. Reducibility among combinatorial problems. In \emph{Complexity of Computer Computations}, 85--103 (1972).
+\href{https://doi.org/10.1007/978-1-4684-2001-2_9}{DOI}.
+\bibitem{downey} R. G. Downey and M. R. Fellows. Fixed-parameter tractability and completeness I. Basic results. \emph{SIAM J. Comput.} 24(4), 873--921 (1995).
+\href{https://doi.org/10.1137/S0097539792228228}{DOI}.
+\bibitem{gopalan} P. Gopalan, P. G. Kolaitis, E. Maneva and C. H. Papadimitriou.
+The connectivity of Boolean satisfiability. Computational and structural dichotomies.
+\emph{SIAM J. Comput.} 38(6), 2330--2355 (2009).
+\href{https://doi.org/10.1137/07070440X}{DOI}.
+\bibitem{andor} R. H. M\"ohring, M. Skutella and F. Stork. Scheduling with AND/OR precedence constraints. \emph{SIAM J. Comput.} 33(2), 393--415 (2004).
+\href{https://doi.org/10.1137/S009753970037727X}{DOI}.
+\end{thebibliography}
+\end{document}

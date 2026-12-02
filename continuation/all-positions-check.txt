@@ -1,0 +1,5 @@
+4 pass 1 proposals 0 accepted 0 outside gain 0
+5 pass 1 proposals 0 accepted 0 outside gain 0
+6 pass 1 proposals 0 accepted 0 outside gain 0
+7 pass 1 proposals 0 accepted 0 outside gain 0
+9 pass 1 proposals 0 accepted 0 outside gain 0

@@ -1,0 +1,5 @@
+✔ [5/10] Built BookData
+✔ [6/10] Built FourData
+✔ [7/10] Built Certificate
+✔ [9/10] Built FourMove
+Build completed successfully.

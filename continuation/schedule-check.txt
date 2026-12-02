@@ -1,0 +1,2 @@
+648 random (instance, cap) pairs agree with reversible BFS
+60 vertex-cover instances agree with direct scheduling and explicit C7 encodings
