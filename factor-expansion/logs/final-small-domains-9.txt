@@ -1,0 +1,2 @@
+85607 occurrences, 21 domains, largest 55 words
+9 round 1, proposed 0, accepted 0, delta (0, 0), factors encountered 18

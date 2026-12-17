@@ -1,0 +1,110 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
+  pdftitle={Expanding the Factor Library in a Seven-Cycle Shannon Capacity Certificate}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\capSeven}{\Theta(C_7)}
+\input{result-numbers}
+\title{Expanding the Factor Library in a Seven-Cycle\ Shannon Capacity Certificate}
+\author{\vspace{-1.5em}}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a 700-coordinate zero-error code giving
+\(\capSeven>\LowerEndpoint\). We extend the fourteen-factor library of the preceding rectangle construction by editing individual five-coordinate factors in their specific occurrences. The fixed rectangles determine an exact allowed domain for each replacement. Four new factors improve the construction, and a two-for-three exchange increases the size of the width-seven side book by 851,968. The terminal cardinality and the two strict root inequalities have Python and Lean 4 certificates. An exhaustive search confirms that the preceding witness admits no improving same-size single-rectangle replacement over its original library at any of the five widths.
+\end{abstract}
+
+\section{Construction}
+
+Two five-coordinate words are confusable in \(C_7^{\boxtimes 5}\) when their symbols differ by \(0\) or \(\pm1\) modulo seven in every coordinate. The relation includes equality. An independent set of size \(M\) in \(C_7^{\boxtimes 700}\) implies \(\capSeven\ge M^{1/700}\). The preceding certificate~\cite{previous} refines the 700-coordinate construction of Inan~\cite{inan} and gives an interval with strict lower endpoint \(3.258840604877847172\). Its side books are disjoint unions of rectangles, each with five-coordinate independent sets as factors. Their widths are \(4,5,6,7,9\).
+
+\begin{theorem}\label{thm:lower}
+There is a 700-coordinate independent set of size \(M\) with
+\[
+\LowerEndpoint < M^{1/700} < \UpperEndpoint.
+\]
+The cardinality \(M\) strictly exceeds the preceding certificate's cardinality at the same block length.
+\end{theorem}
+
+Let \(j\) be the side-book size and \(q\) the number of its words outside the closed neighborhood of the corresponding ordinary neutral class. Table~\ref{tab:changes} compares the books with the preceding certificate. The witness addresses replacements by width, row, and factor position.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{rrrrr}
+\toprule
+Width & Rectangles & Changed factor occurrences & \(\Delta j\) & \(\Delta q\) \\
+\midrule
+\ChangeRows
+\bottomrule
+\end{tabular}
+\caption{Exact side-book changes in the new witness. A width counts five-coordinate blocks.}
+\label{tab:changes}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+The witness lists each changed factor as a set of base-seven words. For each side book, the certificate checks independence within factors and a separating coordinate for every pair of rectangles. A closed-neighborhood count gives the last two columns of Table~\ref{tab:changes}. The heterogeneous recursion of Tandon~\cite{tandon} combines the side books with the same neutral books as in the preceding construction. The upper tree uses the Buys--Polak--Zuiddam rules \(S_{3b}\) and \(K_{4a}\) on inputs of lengths 40, 80 and 55~\cite{bpz,previous}, for a total length \(4(40+80+55)=700\). With \(z=\RootNumerator\), exact arithmetic verifies
+\[
+ z^{700}<10^{12600}M<(z+1)^{700}, \qquad M>M_{\mathrm{previous}}.
+\]
+The exact integer is in Appendix~\ref{sec:size}. The Python geometric replay separately recomputes the rectangle separations, four-state counts and terminal integer with Inan's pinned checker inputs.
+\end{proof}
+
+\section{The allowed domain of one factor}
+
+Write the side book as \(\{\prod_{i=1}^k F_{s,i}\}_s\). For a particular rectangle \(r\) and position \(t\), freeze all other factors and all other rectangles. Two factors conflict if some word from each is confusable. Define the required rectangles \(\mathcal R_{r,t}\) to be the fixed rectangles \(s\ne r\) for which \(F_{r,i}\) conflicts with \(F_{s,i}\) at every \(i\ne t\). Let \(G=C_7^{\boxtimes 5}\) and let \(N_G[X]\) denote the closed neighborhood of \(X\).
+
+\begin{proposition}\label{prop:domain}
+The nonempty replacements \(Y\) that preserve a disjoint independent rectangle packing are exactly the independent sets of \(G\) contained in
+\[
+ \Omega_{r,t}=V(G)\setminus\bigcup_{s\in\mathcal R_{r,t}}N_G[F_{s,t}].
+\]
+\end{proposition}
+
+\begin{proof}
+For a fixed rectangle outside \(\mathcal R_{r,t}\), a frozen position separates the pair. Every rectangle in \(\mathcal R_{r,t}\) must separate in position \(t\), which means that \(Y\) avoids the neighborhood listed for it. To see necessity, if a pair of rectangles conflicts in every position, select one confusable pair from each position. Concatenating these choices gives two confusable words. The disjoint packing condition makes those words distinct. Independence inside the new rectangle is equivalent to independence of its new factor because the unchanged factors are nonempty and independent.
+\end{proof}
+
+For the outside count, classify a word of the replacement factor after the fixed signed permutation and translation. Use flags \(0,1,2,3\) for hitting neither target, only the neutral target, only the one-sided target, and both targets. A choice from every factor is confusable with the ordinary neutral class exactly if the flags permit an even number of one-sided choices. For each frozen factor, let \((a_i,b_i,c_i,d_i)\) be its flag counts in that order. Define
+\[
+ P=\prod_{i\ne t}(a_i+b_i+c_i+d_i),\quad A=\prod_{i\ne t}(b_i+c_i+d_i),\quad
+ B=\prod_{i\ne t}(b_i+c_i),\quad C=\prod_{i\ne t}(b_i-c_i).
+\]
+One replacement word always contributes \(P\) to \(j\). Its contribution to \(q\), indexed by its flag, is
+\[
+ (w_0,w_1,w_2,w_3)=\left(P,\ P-A+\tfrac{B-C}{2},\ P-A+\tfrac{B+C}{2},\ P-A\right).
+\]
+The term \(P-A\) counts choices with a position that hits neither target. Among the remaining choices, a double hit allows either parity. An all-single-hit tuple contributes to \(q\) exactly when its parity is odd. Thus the one-factor search is an independent-set problem on \(G[\Omega_{r,t}]\) with four possible vertex weights. The search uses lexicographic \((j,q)\), and the certificate recomputes the terminal score after collecting mutually separating proposals.
+
+\paragraph{An explicit two-for-three exchange.}
+Use zero-based addresses and encode \((x_0,\ldots,x_4)\) as \(\sum_{i=0}^4x_i7^i\). In width seven, at row 121 and factor position 1, delete \(13320,13957\) from the factor of size 322 and insert \(13964,15378,16057\). The changed factor has 323 words and its histogram difference is \((0,0,0,1)\). Every frozen factor has zero words of flag zero, so this exchange gives \(\Delta q=0\). The other six factor sizes are 26 and five copies of 8, yielding \(\Delta j=26\cdot8^5=851968\).
+
+\section{Finite search and the earlier library}
+
+With a deletion budget \(r_0\), each outside word in \(\Omega_{r,t}\) has a blocker set consisting of its confusable incumbent words. Only blockers of size at most \(r_0\) can be freed. A useful deletion set is a union of blockers of inserted words, since an unused deletion can be undone. After enumerating these unions, we enumerate compatible insertions and retain one witness per histogram difference. For testing whether any improving exchange exists, it suffices to try at most \(r_0+1\) added words. A replacement with more additions contains a subexchange that already increases size. This search certifies the stated local absence of improvements even when a replacement may add an unrestricted number of words.
+
+For allowed domains of at most 64 words, the package also enumerates maximum-cardinality histograms without a deletion budget. It splits the induced graph into connected components and otherwise branches on including or excluding a vertex. Different components contribute independently and their histograms add. The final witness has 94,546 eligible factor occurrences spread over 22 distinct allowed domains, each of size at most 55. None admits a lexicographic improvement within its allowed domain. The separate radius-four check finds no single-factor improvement at any final occurrence after up to four original words of that factor are deleted.
+
+For the original library, the sizes were \(8,19,26,322,323,359\). A rectangle size determines the multiset of these sizes by prime factorization. The primes 359, 17, 7, and 13 first determine the multiplicities of 359, 323, 322, and 26. The multiplicities of 19 and 8 then follow. In the original library all transformed factor words have a target hit. For fixed cardinalities, the odd-parity count is a polynomial with nonnegative coefficients in the even-only and odd-only counts. Hence a factor with no more conflicts and with at least as many words of each of those flags can replace a dominated factor in a search for an improvement. The same monotonicity gives an upper bound by completing unassigned positions with componentwise maxima by size class. These bounds, along with the prefix conflict masks, give an exhaustive search of all same-size single-rectangle replacements from the original library with every other rectangle fixed. The search finds no improvement at any of the 16,290 rectangles in the published witness. A direct enumeration agrees at widths four and five.
+
+\section*{Reproducibility}
+The accompanying package includes the exact sparse witness, the search implementations and replay logs, the pinned predecessor and the upstream data used by the independent replay. Lean checks the domain characterization, the factor geometry, the arithmetic of the upper tree and the numerical enclosure. The finite checks use \texttt{native\_decide}. The capacity implication uses the cited product theorems. The local optimality searches are computational checks with separate scripts. AI assistance was used to design and execute searches, prepare certificate checks and write this note.
+
+\appendix
+\section{Cardinality}\label{sec:size}
+The six lines below concatenate to the 360-digit integer \(M\) in Theorem~\ref{thm:lower}.
+\begin{center}
+\ttfamily\small
+\CardinalityLines
+\end{center}
+
+\begin{thebibliography}{4}
+\bibitem{previous} \emph{A Higher Seven-Cycle Capacity Bound and a Sharp Four-Factor Obstruction}, 2026. \href{https://github.com/k4its1t/c7-shannon-capacity-certificates/tree/d9259511addb40826e47de7286e2719d7cb20041/continuation}{Manuscript and certificates}.
+\bibitem{inan} E. Inan, \emph{Shannon capacity of C7 and C13: certificates for new lower bounds}, 2026. \href{https://doi.org/10.5281/zenodo.24517880}{Data and verification code}.
+\bibitem{tandon} R. Tandon, \emph{Strengthening Recursive Constructions for Zero-Error Shannon Capacity}, 2026. \href{https://arxiv.org/abs/2608.30273}{arXiv:2608.30273}.
+\bibitem{bpz} P. Buys, S. Polak, and J. Zuiddam, \emph{Lean-verified lower bounds for the Shannon capacity of odd cycles}, 2026. \href{https://arxiv.org/abs/2607.29681}{arXiv:2607.29681}.
+\end{thebibliography}
+\end{document}

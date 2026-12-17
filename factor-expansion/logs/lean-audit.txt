@@ -1,0 +1,8 @@
+'FactorDomain.replacement_iff' depends on axioms: [Classical.choice, propext, Quot.sound]
+'Inan700.base_checked' depends on axioms: [propext, Lean.ofReduceBool]
+'Inan700.local_geometry_and_counts' depends on axioms: [propext, Lean.ofReduceBool]
+'Inan700.top_separations' depends on axioms: [Lean.ofReduceBool]
+'Inan700.previous_integer' depends on axioms: [Lean.ofReduceBool]
+'Inan700.new_integer' depends on axioms: [Lean.ofReduceBool]
+'Inan700.stricter_than_previous' does not depend on any axioms
+'Inan700.strict_root_interval' depends on axioms: [Lean.ofReduceBool]

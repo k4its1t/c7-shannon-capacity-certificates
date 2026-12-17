@@ -1,0 +1,8 @@
+width 4, round 1
+complete [0,59), 1174 nodes, 0 proposals
+width 5, round 1
+complete [0,166), 14892 nodes, 0 proposals
+width 6, round 1
+complete [0,493), 257900 nodes, 0 proposals
+width 7, round 1
+complete [0,1383), 4780383 nodes, 0 proposals

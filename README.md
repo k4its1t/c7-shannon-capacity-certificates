@@ -1,17 +1,19 @@
 # Seven-cycle Shannon capacity certificates
 
-Research manuscripts, exact construction data, Python verifiers and Lean 4 proofs for lower bounds on the zero-error Shannon capacity of the seven-cycle. The latest manuscript gives a 700-coordinate code of cardinality $M$ whose rate satisfies
+Research manuscripts, exact construction data, Python verifiers and Lean 4 proofs for lower bounds on the zero-error Shannon capacity of the seven-cycle. The latest manuscript applies Abdul-Hadi’s matching criterion to position-dependent product trees and obtains
 
 $$
-3.258840604877847172 < M^{1/700} < 3.258840604877847173.
+\Theta(C_7)>3.258851881535.
 $$
 
-This improves the preceding 700-coordinate certificate in this repository, whose rate is approximately 3.2588406008670918, and Inan’s public construction at the same length. In a width-five subproblem with 164 fixed rows, the smallest batch cap that permits a nondecreasing path to the optimum is four factor changes. The manuscript gives the exact loss forced by a cap of three. The exact Shannon capacity remains open. [Latest manuscript](continuation/research-note.pdf) · [Inan’s public data and software](https://doi.org/10.5281/zenodo.24517880)
+The threshold improves on the pinned reference value of 3.258851873685 by $7.850\times 10^{-9}$. At fixed prices, multipliers and matching plan, exactly 2,048 tree assignments maximize the rounded total. The two width-nine entries in the list $(9,5,9)$ require distinct profiles. The exact Shannon capacity remains open. [Latest manuscript](matching-refinement/research-note.pdf) · [Reproducibility ZIP](matching-refinement/reproducibility.zip) · [Reference construction](https://github.com/nazeeh111/open-mathematics/tree/6c45933cdcd97435cec65e444d8c1407e79f3bcc/problems/40-shannon-capacity-c7/matching)
 
 ## Papers and code
 
 | Manuscript | Result | Verification |
 | --- | --- | --- |
+| [Position-dependent product trees for the Shannon capacity of the seven-cycle](matching-refinement/research-note.pdf) · [LaTeX](matching-refinement/paper/main.tex) | Matching certificate with 297 signatures, 36 balance equations and a fixed-parameter optimization over 89 positions. | [Reproducibility ZIP](matching-refinement/reproducibility.zip) · [Python](matching-refinement/replay.py) · [Lean](matching-refinement/Matching.lean) · [Guide](matching-refinement/README.md) |
+| [Expanding the Factor Library in a Seven-Cycle Shannon Capacity Certificate](factor-expansion/research-note.pdf) · [LaTeX](factor-expansion/research-note.tex) | Four new factors give a 700-coordinate code with root rate strictly between 3.258840604885446932 and 3.258840604885446933. | [Reproducibility ZIP](factor-expansion/reproducibility.zip) · [Python](factor-expansion/verify_expansion.py) · [Lean](factor-expansion/lean) · [Guide](factor-expansion/README.md) |
 | [A Higher Seven-Cycle Capacity Bound and a Sharp Four-Factor Obstruction](continuation/research-note.pdf) · [LaTeX](continuation/research-note.tex) | Improved 700-coordinate construction, sharp four-factor threshold, greedy reachability for bounded batches, and an exhaustive radius-two check for Inan’s ten-coordinate side book. | [Reproducibility ZIP](continuation/reproducibility.zip) · [Python](continuation/verify_continuation.py) · [Lean](continuation/lean) · [Reproduction guide](continuation/README.md) |
 | [Coordinated Edits of Rectangle Codes, 700 coordinates](coordinated-edits/paper.pdf) · [LaTeX](coordinated-edits/paper.tex) | Preceding construction, sharp three-factor threshold in the two-rectangle subproblem, and complexity of direct editing. | [Reproducibility ZIP](coordinated-edits/reproducibility.zip) · [Python](coordinated-edits/verify_final.py) · [Lean](coordinated-edits/lean) · [Reproduction guide](coordinated-edits/README.md) |
 | [Initial rectangle-packing refinement, 700 coordinates](inan700/paper/paper.pdf) · [LaTeX](inan700/paper/paper.tex) | Occurrence-specific changes to five-dimensional factors and a neutral-book substitution improve Inan’s construction. | [Python](inan700/verify.py) · [Lean](inan700/lean) · [Reproduction guide, 中文](inan700/README.txt) |
@@ -19,6 +21,23 @@ This improves the preceding 700-coordinate certificate in this repository, whose
 | [Early note on Tang’s 680-coordinate tree](early-note/short-note.pdf) · [LaTeX](early-note/short-note.tex) | Records the initial single-node substitution. The later papers update the comparison with public constructions. | [Integer checker](early-note/reproduction/quick_check.py) · [Chinese research report](early-note/research-report-zh.pdf) · [Node-selection experiment](rebracketing680/python/node-selection) |
 
 ## Reproduce the main result
+
+Run from the repository root with Python 3.12, a C11 compiler and curl. The verifier downloads the pinned upstream archive and checks its SHA-256. The Python command regenerates the arithmetic certificate. Compare it with the included file and check it using Lean 4.8.0.
+
+```sh
+cd matching-refinement
+python3 -IB replay.py --controls --emit-lean regenerated.lean
+cmp Matching.lean regenerated.lean
+lean -j2 Matching.lean
+```
+
+Two implementations recover the same integer total. Lean verifies the expanded arithmetic. The Python and C checks cover the geometry, and the manuscript applies the cited matching theorem. [Witness](matching-refinement/witness.json) · [Verification log](matching-refinement/verification.log) · [Offline instructions](matching-refinement/README.md)
+
+## Reproduce the 700-coordinate constructions
+
+For the factor expansion, run `python3 -B verify_expansion.py` and `python3 -B check_methods.py` from the `factor-expansion` directory. [Factor expansion guide](factor-expansion/README.md)
+
+### Earlier continuation certificate
 
 From the repository root, run the following with Python 3.10 or later.
 

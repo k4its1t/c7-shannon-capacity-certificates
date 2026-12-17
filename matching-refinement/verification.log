@@ -1,0 +1,36 @@
+input SHA-256 bd89289cda4b9d9866723e28148ce5382e861060d90cc9a7874c650f28611485
+side products 18070 pairs 63369790
+marked rows 6329 tags Counter({1: 3546, 2: 2190, 0: 593}) pairs [18296677, 1335894, 360833, 8604, 2580, 20368] edges ['01', '03', '14', '23', '24']
+plain rows 6329 tags Counter({0: 6329}) pairs [18390886, 1300806, 312756, 0, 0, 20508] edges ['01', '03', '14', '23', '24']
+grammar 1444 nodes 695 internal pairs
+left [334, 307, 276, 307, 253] {(0, 0): 89, (1, 0): 741, (0, 1): 315, (2, 0): 2178, (1, 1): 3006} {'required': 12875466, 'request': 3656, 'supply0': 6210, 'supply1': 1900}
+right [387, 352, 279, 352, 267] {(0, 0): 89, (0, 1): 1056, (0, 2): 5184} {'required': 12875466, 'request': 11766}
+published control
+signatures 297 smallest positive weight bits 883
+counts 297 multiplier bits 26882 total bits 27779 least relative gain 54276837551772101881519050 at ()
+total SHA-256 8444534bc7c3a2b9824fce28109179fb591463c7b39b211786b77b07e9af09cc
+control reference 3258851873689000000000000000000
+signatures 297 smallest positive weight bits 883
+counts 297 multiplier bits 27108 total bits 28005 least relative gain 14975962736244790881520933 at ((1, 1), (5, 0))
+total SHA-256 5d0ee7a53ab802fe98699ea9977ba9937187406b55842261f76eb1997646f6d9
+control uniform 3258851879003000000000000000000
+signatures 297 smallest positive weight bits 883
+counts 297 multiplier bits 27132 total bits 28029 least relative gain 17033993037992251824545189 at ((1, 1), (5, 0))
+total SHA-256 2707ac4a17f67d889904b0a96577292e3b79d3ad2b39debcd7672c45a27a3ec2
+physical lists including internal 62 role classes 231
+counts 297 multiplier bits 27094 total bits 27991 least relative gain 14949469837811286818519326 at ((1, 1), (5, 0))
+total SHA-256 f90a0b5a9ff764670c1023aeaadb651e12aa9085b420c992ed23b952f4e2d4cf
+relative deficit floors at 10^24 313520779 uniform 66294520361 maximizing assignments 2048
+state counts [1, 1, 2, 4, 9, 20, 46, 106, 248]
+tree optimum 57 actions 114 endpoint tests 11536 boxes
+layouts 46 active positions 89 shape sum 39976482 state sum 912657 shape product 560363406545341916638121596376750502134605046531389175756870572105610487903679282061838775178005251349877870297088000000000000000000000
+ten 137987072 134753 27512
+physical pairs 63369790
+closed positions {1: 6055, 0: 274} start 16
+states 1444 internal tests 695
+pair scans [[12863700, 0, 352, 3304, 6210, 1900], [12863700, 5490, 919, 5357, 0, 0]] table sizes [[334, 307, 276, 307, 253], [387, 352, 279, 352, 267]]
+request lists 62 classes 233
+choices 478977 expanded 8041846 balances 36
+total SHA-256 f90a0b5a9ff764670c1023aeaadb651e12aa9085b420c992ed23b952f4e2d4cf
+PASS 3258851881535000000000000000000 297 gain floors 14949469837811286818519326 ((1, 1), (5, 0))
+PASS both replays at 3.258851881535

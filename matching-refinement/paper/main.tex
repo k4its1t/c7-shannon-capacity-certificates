@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Position-dependent product trees for the Shannon capacity of the seven-cycle}}
+\setlength{\textwidth}{6.28in}
+\setlength{\oddsidemargin}{0.11in}
+\setlength{\evensidemargin}{0.11in}
+\setlength{\textheight}{9.02in}
+\setlength{\topmargin}{-0.40in}
+\setlength{\headheight}{12pt}
+\setlength{\headsep}{15pt}
+\setlength{\footskip}{26pt}
+\setlength{\emergencystretch}{1.1em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rate}{3.258851881535}
+\newcommand{\old}{3.258851873685}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Zstar}{Z_{\!*}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Position-dependent product trees for the\\[4pt]
+Shannon capacity of the seven-cycle\par}
+\medskip
+{\small Research note \quad $\cdot$ \quad 17 December 2026}
+\end{center}
+\begin{abstract}
+We vary the parenthesization of individual entries in the two-sided
+matching construction of Abdul-Hadi. With its policies and private
+codes fixed, an integer certificate gives $\Theta(C_7)>\rate$ by the
+matching criterion. We also solve a finite optimization problem for
+the rounded total at fixed prices and multipliers. A derivative bound
+valid throughout a box of request masses reduces a coupled search to
+114 endpoint tests. Exactly 2,048 assignments attain the maximum.
+Two entries of width nine in a single list require distinct profiles.
+\end{abstract}
+
+\section{Result and comparison}
+Two letters in $\mathbb Z/7\mathbb Z$ are confusable when their
+difference is $0$ or $\pm1$. A code separates every pair of distinct
+words in at least one coordinate. Its largest size at length $d$ is
+$\alpha(C_7^{\boxtimes d})$, and $\Theta(C_7)$ is the supremum of
+the $d$th roots of these sizes. A partial word can have free
+coordinates. Only letters specified in both words witness separation.
+For $t>1$ a partial word with $j$ specified letters has weight $t^{-j}$.
+
+\begin{theorem}\label{thm:rate}
+Applying the matching criterion of \cite[Theorem 2.1 and Section 7]{AH}
+to the certificate in this note gives
+\[
+                         \Theta(C_7)>\rate .
+\]
+\end{theorem}
+
+The comparison uses the \code{inner} plan of \cite{AH}, revision
+\code{6c45933cdcd9}. We retain its 74 policies, probabilities, slot
+assignments, supply order, private tables and two internal codes.
+For each request list we can choose a different ordered binary tree at
+each position occupied by a role-constrained entry. This changes the
+joint role weights of 32 of 46 nonsingleton physical request lists.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}
+\hline
+Geometry and numerical parameters & Certified threshold\\
+\hline
+Original certificate \cite{AH} & $\old$\\
+Original trees, numerical parameters recomputed & $3.258851873689$\\
+One trial tree per width, parameters recomputed & $3.258851879003$\\
+Trees chosen by list and position & $\rate$\\
+\hline
+\end{tabular}
+\end{center}
+The last three rows use the same rounding procedure. Their thresholds
+are feasible values. The increase over the first row is $7.850\cdot10^{-9}$.
+Theorem~\ref{thm:opt} concerns the total with the final numerical
+parameters held fixed. Retuning the parameters changes that objective.
+
+\paragraph{Comparison with the finite witness.}
+Write $t_0=\old$ and $t=\rate$. The code in \cite[Theorem 7.1]{AH}
+has size $\lfloor t_0^{d_0}\rfloor+1$ for an implicit $d_0\ge100$.
+Direct integer comparison gives $t^{100}>t_0^{100}+1$. The difference
+$t^d-t_0^d$ increases with $d$, so $t$ exceeds the actual root rate
+of that finite code, including the effect of rounding its size.
+
+\newpage
+\section{Trees with role information}
+A width $k$ occupies $5k$ letters. The seed code of size $367$ has
+$322$ even and $45$ odd words. Let $I_k$ be the even part of its
+$k$-fold product, adding parities modulo two. An entry has role $Q$
+if it separates from every member of $I_k$, and $P$ otherwise.
+The auxiliary alphabet $\mathcal A=\{\mathrm{A,B,D,F,H,N,V,W,X,Y,Z}\}$
+and the rows of products come from Mira \cite{Mira} via
+\cite[Section 5]{AH}. We use the eleven seed tables in
+\code{anc/marks/ingredients.json}.
+
+\paragraph{Normalized operation.}
+Let $\phi$ exchange $\mathrm{A,D}$, $\mathrm{H,V}$, $\mathrm{X,Y}$
+and $\mathrm{W,Z}$, fixing the other symbols and the star.
+For each output $c$, replace each row $ab$ of
+\code{auxiliary.binary} by $a\phi(b)$, obtaining $R_c$.
+A star takes the whole left subtree free. The leaf is always the
+original table. Equivalently one can use the raw rule, starting
+unreflected and toggling the orientation on each right edge, since
+$\phi R_c=R_{\phi(c)}$ with $\phi$ acting on both symbols.
+
+\begin{lemma}\label{lem:geometry}
+Every ordered full binary tree under this operation gives valid
+partial codes at its eleven labels. Trees can be chosen independently
+at the role-constrained positions of each request list.
+\end{lemma}
+\begin{proof}
+Let $E$ be the 46 ordered pairs of separated seed labels. The finite
+test in \code{trees.py} checks that distinct rows in $R_c$ differ
+on an $E$-pair in some position. For $c,d$ it also checks
+\[
+ (c,d)\in E \iff
+ \forall ab\in R_c,\ uv\in R_d,\quad (a,u)\in E\ \text{or}\ (b,v)\in E .
+\]
+A star belongs to no edge. Induction now gives the claimed internal
+and cross separation. The intersection of $E$ with the relations of
+the fixed private tables contains 42 ordered pairs. These suffice to
+separate every pair of the 12 three-entry rows and every pair of the
+29 corrected four-entry rows. Within a row the entries form a product.
+\end{proof}
+
+\paragraph{Exact profiles.}
+At a label store $(F(y),e,o)$, where $y=t^5$, the coefficient of $y^f$
+counts words with $f$ free groups, and $e,o$ count words contacting
+only the even or only the odd part of the full seed product, respectively.
+Contact means confusability with some word. The seed check excludes
+empty contact. A free group contacts both parities. For each product,
+multiply the polynomials and combine the counts by
+\[
+       (e,o)(e',o')=(ee'+oo',eo'+oe').
+\]
+Sum components over the rows. A free left subtree of width $l$
+contributes $(y^l,0,0)$. The role weights at width $k$ are therefore
+$y^{-k}(F(y)-o,o)$. The private trees in \cite[Proposition 7.3]{AH}
+need only total weight. Here both roles enter the matching prices.
+
+\paragraph{Finding the witness.}
+For the numerical search we used the unrounded potential
+$\Phi=\sum_\sigma U_\sigma(x)\prod_{s\in\sigma}v_s$ of \cite[Section 6]{AH}.
+Starting at the reference plan, we held its request derivatives fixed
+and maximized the resulting weighted sum over one tree at a time,
+aggregating all instructions using that position. We then solved the
+logarithmic derivative equations for $x,v$ again while adjusting $t$
+toward $\Phi=1$. We stepped down from the numerical root before the
+integer tests. Only the exact tests enter the proofs.
+
+\newpage
+\section{The integer matching certificate}
+We recall the part of the matching criterion needed here. A copy has a
+left and a right block with index pair in
+$\RR=\{(0,0),(1,2),(2,3),(3,4),(4,1)\}$. Each block has at most two
+marks. A left mark may supply a place in a pool or make a request.
+Right marks make requests. A type $s=(k,a)$ records one of 18 pools
+and a role $a\in\{P,Q\}$. The physical width is $1+((k-1)\bmod9)$.
+A signature $\sigma$ lists the types supplied, in order. A request
+places a distinguished entry in the requesting block. Other entries
+use private intervals or places supplied at the parent.
+
+For an alternative $z$ with signature $\sigma$, let $r_s(z)$ count
+its parent places of type $s$ and let $m_s(\sigma)$ count occurrences
+in $\sigma$. Use $G=10^{45}$, $D=10^{30}$, $A=Dt$ and the lower valuation
+\[
+ h_0=10^{350},\quad h_{v+1}=\lfloor h_v D^5/A^5\rfloor,\qquad
+ [P]=\left\lfloor10^{-305}\sum_v n_v h_v\right\rfloor .
+\]
+Here $P(z)=\sum n_v z^v$ counts specified groups, so
+$[P]/G\le P(t^{-5})$. For a request instruction of probability $p$,
+a joint role class $H$ contributes $d=\lfloor p[H]\prod x_s\rfloor$,
+multiplying prices only over its parent places. Write $L,L'$ for the
+valuations of the two residual block classes. With $r$ marks in total
+and supply probabilities $\pi$, form
+\[
+ N_{\sigma,z}=LL'G^{4-r}\prod_{\rm supply}(G\pi)\prod_{\rm request}d,
+ \qquad V_\sigma=\sum_z N_{\sigma,z},\qquad U_\sigma=V_\sigma/G^6.
+\]
+The witness supplies $Dx_s$ and integers $u_s$. Solve the 36 linear
+balance equations for the corrections $f_s$ with common scale $f_0$
+by fraction-free elimination as in \cite[Section 6]{AH}. Put
+\[
+ C_\sigma=\left(f_0+\sum_{s\in\sigma}f_s\right)D^{2-|\sigma|}
+             \prod_{s\in\sigma}u_s,\qquad Z=\sum_\sigma C_\sigma V_\sigma .
+\]
+\begin{proof}[Proof of Theorem~\ref{thm:rate}]
+The two checks described in Section~\ref{sec:checks} verify the row
+tests of \cite{AH} and Lemma~\ref{lem:geometry} supplies the replacement
+joint codes. All $C_\sigma,V_\sigma$ are positive. With
+$B_k=B_{k,P}+B_{k,Q}$, the integer tests give
+\begin{align}
+ 0<B_s&=\sum_\sigma C_\sigma V_\sigma m_s(\sigma)
+      =\sum_{\sigma,z} C_\sigma N_{\sigma,z}r_s(z), \label{eq:bal}\\
+ \gamma_\sigma&=\frac{Z}{G^6 C_\sigma}
+             \prod_{s=(k,a)\in\sigma}\frac{B_s}{B_k x_s}>1+10^{-12}.
+             \label{eq:gain}
+\end{align}
+Indeed $\min_\sigma\lfloor10^{35}(\gamma_\sigma-1)\rfloor
+=14949469837811286818519326$ over 297 signatures. Substitute
+$\lambda_\sigma=C_\sigma V_\sigma/Z$, $b_s=B_s/Z$ in the criterion.
+Equation~\eqref{eq:bal} gives the required balance and
+\eqref{eq:gain} gives its common gain. The asserted strict inequality
+follows from \cite[Theorem 2.1]{AH} with the internal intervals of
+\cite[Section 7]{AH}.
+\end{proof}
+
+\newpage
+\section{A global maximum for fixed numerical parameters}
+Fix $t=\rate$, all $C_\sigma,x_s$, and the plan of Section 1. For each
+nonsingleton physical request list choose one normalized tree at each
+nonprivate position. Pool labels decode to widths and private identifiers
+are retained. All uses of the same decoded list share its trees. The two
+internal codes stay fixed. One also occurs as a request list, whose
+only nonprivate position has width two and a unique tree. Let $\Zstar$
+be the rounded total of our certificate. Competing assignments are
+evaluated at these same multipliers, without imposing balance on them.
+
+\begin{theorem}\label{thm:opt}
+Over the 89 positions in 46 lists, $\Zstar$ is maximal and exactly
+$2{,}048$ assignments attain it. Every assignment using only one tree
+per width satisfies $Z/\Zstar<1-6.62\cdot10^{-14}$.
+\end{theorem}
+
+\paragraph{Separating the requests.}
+For a policy $g$ and role $a$ write $D_{g,a}$ for the sum of its rounded
+$d$ values. After summing supply choices with their multipliers in
+the left block, $Z$ is a polynomial in these $D_{g,a}$ with nonnegative
+coefficients. This follows by expanding the two block sums for each
+pair in $\RR$. A repeated request gives a repeated factor. Write
+$Z'_{ga}$ for its partial derivatives.
+
+For a single instruction let $S_a$ be the unrounded role weight with
+distinguished role $a$, including parent prices and excluding $p$.
+The letter weights at the distinguished position select that role.
+At another nonprivate position use $x_{k,P}P+x_{k,Q}Q$, where $P,Q$
+denote its two weights. Use the total at private positions. Sum the
+products over the specified rows. If $d_a$ sums that instruction's
+rounded contributions, then
+\begin{equation}\label{eq:round}
+               0\le pG S_a-d_a<272 .
+\end{equation}
+Indeed each joint word has at most 60 groups, and a separated partial
+code has at most $7^{300}$ words by disjointness of full completions.
+The errors in $h_v$ are below $61$ by induction, so the valuation
+loses less than $1+61\cdot7^{300}10^{-305}<2$ integer units. There
+are at most 16 classes, at most three prices each less than two, and
+one final floor per class. Thus $16(2\cdot 2^3+1)$ suffices.
+
+\paragraph{Enclosing the derivatives.}
+For each label weight $w$ use the interval
+$[\lfloor Mw\rfloor,\lfloor Mw\rfloor+1]/M$, $M=10^{24}$.
+Take extrema independently over the trees at each label. Multiply
+and sum these nonnegative intervals to enclose $S_a$. Using
+\eqref{eq:round} and exact singleton masses gives a common rectangle
+$[D^-,D^+]$ for every assignment. All derivatives are nondecreasing,
+so throughout this rectangle
+\[
+ \frac{Z'_{gQ}(D^-)}{Z'_{gP}(D^+)}
+ \ \le\ \frac{Z'_{gQ}}{Z'_{gP}}\ \le\
+ \frac{Z'_{gQ}(D^+)}{Z'_{gP}(D^-)} .
+\]
+The checker verifies strict positivity for the policies in question
+and rounds the endpoints outward to multiples of $10^{-12}$.
+
+\paragraph{Why the endpoints suffice.}
+The scale of the two marginal values cancels when comparing instructions
+with the same policy. Their ratio controls the relative value of an
+additional $Q$ word. Bounding that ratio over the entire rectangle
+allows the other lists to change during the comparison. Evaluating it
+only at the final assignment would give a local derivative test.
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{thm:opt}]
+For each width, merge all pairs of smaller profiles at every split,
+adding multiplicities when the resulting eleven triples coincide.
+Induction on the root split covers every ordered tree. The state counts
+at widths one through nine are
+$1,1,2,4,9,20,46,106,248$. The sum of multiplicities at width $k$
+is the Catalan number $\mathrm{Cat}_{k-1}$.
+
+For each of the 57 nonsingleton instructions and both derivative
+endpoints $r$, compare $S_P+rS_Q$ with the witness. The checker
+starts with all tuples of profiles. Within a box of tuples it bounds
+the score above by the independent label maxima of Section 4. It
+discards the box if this bound falls more than $\epsilon=10^{-11}$
+below the lower evaluation of the witness. Otherwise it bisects a
+largest column of the box and recurses, except for the singleton
+witness tuple. The 114 tests visit 11,536 boxes and check the covered
+cardinalities. Every distinct profile tuple loses by more than
+$\epsilon$. Affinity in $r$ extends the inequality to the whole interval.
+
+Replace one differing list by its witness tuple. Along the segment
+between the two request vectors the derivative ratio stays in its
+interval. For each affected instruction with upper endpoint $r^+$,
+its contribution to the directional derivative is bounded below by
+\[
+       Z'_{gP}(D^-)\big[pG\epsilon-272(1+r^+)\big]>0
+\]
+by \eqref{eq:round}. Summing and integrating proves strict improvement.
+Replacing all differing lists proves maximality. Equal profiles give
+identical polynomials and floors. Eleven chosen entries have multiplicity
+two and the others one, giving $2^{11}$ maxima among more than
+$5\cdot10^{134}$ assignments.
+
+Write $L_1=1$, $L_{k+1}=(L_k,1)$. In list $(9,5,9)$ the witness uses
+$((L_4,L_2),(1,L_2))$ and $((L_5,L_2),L_2)$ at the two ends. Their
+profiles differ. A uniform assignment must lose on this list. Summing
+the displayed bound for its occurrences and dividing by $\Zstar$
+gives at least $66294520361/10^{24}$, as certified by integer division.
+\end{proof}
+
+\section{Reproduction and scope}\label{sec:checks}
+\small
+Run \code{python3 -IB replay.py --controls} in the supplement.
+The first implementation uses parity profiles and exact linear elimination.
+The second uses reflected trees, signed counts, C comparisons of
+$12{,}875{,}466$ row pairs per side, and direct substitution. Both
+recover the same 27,991-bit total. Lean 4 checks positivity, the total,
+balances and gains from the expanded integer vectors. The geometry,
+tree optimization and the matching theorem are outside that formalization.
+OpenAI Codex developed the search, analysis, checks and text.
+
+\begin{thebibliography}{2}
+\setlength{\itemsep}{1pt}
+\bibitem{AH} N. Abdul-Hadi.
+\emph{Matching first and second marks in codes for the seven-cycle}.
+17 December 2026.
+\href{https://github.com/nazeeh111/open-mathematics/tree/6c45933cdcd97435cec65e444d8c1407e79f3bcc/problems/40-shannon-capacity-c7/matching}{Source and certificate, revision \code{6c45933cdcd9}}.
+\bibitem{Mira} Mira.
+\emph{A strict lower bound for the Shannon capacity of the seven-cycle}.
+\href{https://github.com/Mira-Cult/math/tree/44be71fb362c08654b3280fdbece605ba0db4583/notes/combinatorics/shannon-capacity}{Manuscript and data, revision \code{44be71fb362c}}.
+\end{thebibliography}
+\end{document}

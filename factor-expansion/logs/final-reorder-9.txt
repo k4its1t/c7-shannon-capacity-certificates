@@ -1,0 +1,17 @@
+The published width-nine book has 14,189 rectangles.
+Rows [0,5000) completed before restarting the remaining rows in independent shards.
+
+width 9, round 1
+1000 rows, 90455398 nodes, 0 proposals
+2000 rows, 208475062 nodes, 0 proposals
+3000 rows, 321853032 nodes, 0 proposals
+4000 rows, 425298103 nodes, 0 proposals
+5000 rows, 539792592 nodes, 0 proposals
+
+Complete [5000,6837), 230746996 nodes, 0 proposals
+Complete [6837,8675), 238078380 nodes, 0 proposals
+Complete [8675,10513), 221087814 nodes, 0 proposals
+Complete [10513,12351), 209176170 nodes, 0 proposals
+Complete [12351,14189), 224975433 nodes, 0 proposals
+
+Coverage [0,14189), 1663857385 nodes, 0 proposals.

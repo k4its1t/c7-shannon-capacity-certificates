@@ -1,0 +1,4 @@
+264 small graphs agree with subset enumeration
+240 blocker systems agree with subset enumeration
+4 brute same-size alternatives 63
+5 brute same-size alternatives 263
